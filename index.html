@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bilal Kaata</title>
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json" />
+
+<!-- Theme & Colors -->
+<meta name="theme-color" content="#2563EB" />
+<meta name="background-color" content="#0F172A" />
+<meta name="application-name" content="Bilal Kaata" />
+<meta name="description" content="Bilal Kaata transaction management app" />
+
+<!-- iOS PWA Support -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="BKT" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF0WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuYjBmOGJlOSwgMjAyMS8xMi8xNS0yMToyNTo0MSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjIgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjEiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjEiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6MSIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PgAAABdJREFUeNpj+P//PwMFgHHUgFEDBgwAANbLA5UAAAAASUVORK5CYII=" />
+
+<!-- Android -->
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="msapplication-TileColor" content="#2563EB" />
+<meta name="msapplication-tap-highlight" content="no" />
+
+<!-- Splash Screen iOS -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f0f4f8; font-family: 'Segoe UI', Tahoma, sans-serif; }
+input, select, button { font-family: inherit; }
+::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-thumb { background: #c5cae9; border-radius: 4px; }
+/* PWA Splash */
+#pwa-splash { position:fixed; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,#0F172A,#1e3a5f,#2563EB); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:9999; transition:opacity 0.5s ease; }
+#pwa-splash.hide { opacity:0; pointer-events:none; }
+#pwa-splash .logo { width:90px; height:90px; background:rgba(255,255,255,0.15); border-radius:24px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:#fff; border:3px solid rgba(255,255,255,0.3); margin-bottom:20px; }
+#pwa-splash .name { font-size:28px; font-weight:900; color:#fff; letter-spacing:1px; }
+#pwa-splash .tagline { font-size:14px; color:rgba(255,255,255,0.7); margin-top:8px; }
+#pwa-splash .loader { margin-top:40px; width:40px; height:4px; background:rgba(255,255,255,0.2); border-radius:4px; overflow:hidden; }
+#pwa-splash .loader-bar { height:100%; background:#fff; border-radius:4px; animation:load 1.5s ease-in-out forwards; }
+@keyframes load { from{width:0%} to{width:100%} }
+/* Install Banner */
+#install-banner { display:none; position:fixed; bottom:0; left:0; right:0; background:#1e293b; color:#fff; padding:14px 16px; z-index:1000; flex-direction:row; align-items:center; gap:12px; box-shadow:0 -4px 20px rgba(0,0,0,0.3); max-width:480px; margin:0 auto; }
+#install-banner.show { display:flex; }
+#install-banner .txt { flex:1; }
+#install-banner .txt div:first-child { font-size:14px; font-weight:700; }
+#install-banner .txt div:last-child { font-size:12px; color:rgba(255,255,255,0.7); margin-top:2px; }
+#install-banner button { padding:8px 16px; border-radius:10px; border:none; font-size:13px; font-weight:700; cursor:pointer; }
+#install-btn { background:#2563EB; color:#fff; }
+#dismiss-btn { background:rgba(255,255,255,0.1); color:#fff; }
+</style>
+</head>
+<body>
+<div id="pwa-splash">
+  <div class="logo">BKT</div>
+  <div class="name">Bilal Kaata</div>
+  <div class="tagline">مکمل حساب کتاب</div>
+  <div class="loader"><div class="loader-bar"></div></div>
+</div>
+
+<div id="install-banner">
+  <div class="txt">
+    <div>📲 Install Bilal Kaata</div>
+    <div>Home screen پر add کریں</div>
+  </div>
+  <button id="install-btn">Install</button>
+  <button id="dismiss-btn">✕</button>
+</div>
+
+<div id="root"></div>
+
+<script>
+// ===== HIDE SPLASH =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const splash = document.getElementById('pwa-splash');
+    if (splash) { splash.classList.add('hide'); setTimeout(() => splash.remove(), 600); }
+  }, 1800);
+});
+
+// ===== SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(() => {
+        // Fallback: inline SW via blob
+        const swCode = `
+const CACHE='bilal-kaata-v1';
+self.addEventListener('install',e=>{self.skipWaiting();});
+self.addEventListener('activate',e=>{self.clients.claim();});
+self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`;
+        const swBlob = new Blob([swCode], {type:'application/javascript'});
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+      });
+  });
+}
+
+// ===== MANIFEST =====
+const manifest = {
+  name: "Bilal Kaata",
+  short_name: "BKT",
+  id: "com.bilalkaata.app",
+  description: "Bilal Kaata transaction management app",
+  start_url: "./",
+  scope: "./",
+  display: "standalone",
+  orientation: "portrait",
+  theme_color: "#2563EB",
+  background_color: "#0F172A",
+  lang: "ur",
+  categories: ["finance", "business"],
+  icons: [
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%232563EB'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='200' font-weight='900' font-family='Arial' fill='white'%3EBKT%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%232563EB'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='200' font-weight='900' font-family='Arial' fill='white'%3EBKT%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+  ],
+  shortcuts: [
+    { name: "Business", short_name: "Business", description: "Business Transactions", url: "./" }
+  ]
+};
+const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+const manifestURL = URL.createObjectURL(manifestBlob);
+const manifestLink = document.querySelector('link[rel="manifest"]') || document.createElement('link');
+manifestLink.rel = 'manifest';
+manifestLink.href = manifestURL;
+if (!document.querySelector('link[rel="manifest"]')) document.head.appendChild(manifestLink);
+
+// ===== INSTALL BANNER =====
+let deferredPrompt = null;
+const banner = document.getElementById('install-banner');
+const installBtn = document.getElementById('install-btn');
+const dismissBtn = document.getElementById('dismiss-btn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (banner) banner.classList.add('show');
+});
+
+if (installBtn) {
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+    if (banner) banner.classList.remove('show');
+  });
+}
+
+if (dismissBtn) {
+  dismissBtn.addEventListener('click', () => {
+    if (banner) banner.classList.remove('show');
+    localStorage.setItem('pwa_dismissed', '1');
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  if (banner) banner.classList.remove('show');
+  deferredPrompt = null;
+});
+</script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const STORAGE_KEY = "bilal_records_v4";
+const AUTH_KEY = "bilal_auth_v1";
+
+function loadAuth() { try { const r = localStorage.getItem(AUTH_KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+function saveAuth(a) { try { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); } catch {} }
+
+const DEFAULT_AUTH = {
+  username: "bilal088",
+  password: "bilal088",
+  secretQuestion: "Where are you?",
+  secretAnswer: "pakistan",
+  isSetup: true,
+  profilePic: null,
+};
+
+function getAuth() {
+  const saved = loadAuth();
+  if (!saved) { saveAuth(DEFAULT_AUTH); return DEFAULT_AUTH; }
+  return saved;
+}
+
+function loadData() { try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+function saveData(d) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch {} }
+
+const initialState = {
+  banks: {
+    UBL: { balance: 0, transactions: [] },
+    Meezan: { balance: 0, transactions: [] },
+    MCB: { balance: 0, transactions: [] },
+    "Bank Al-Habib — Bilal": { balance: 0, transactions: [] },
+    "Bank Al-Habib — Imran": { balance: 0, transactions: [] },
+    "Mobi Link": { balance: 0, transactions: [] },
+    "Easy Paisa": { balance: 0, transactions: [] },
+    "JS Cash": { balance: 0, transactions: [] },
+    "Bank Al-Falah — Bilal Shah": { balance: 0, transactions: [] },
+    "Bank Al-Falah — Friends Mobile Center": { balance: 0, transactions: [] },
+  },
+  gharAfraad: { "بابا": [], "اماں": [], "ملائکہ کی اماں": [], "نور کی اماں": [], "بلال (آپ)": [] },
+  ghareluSauda: [], ghareluSaudaArchives: [],
+  personalExpenses: [], personalArchives: [],
+  fuel: [], fuelArchives: [],
+  gharAfraadArchives: [],
+  agriculture: {
+    "میر زمان": { entries: [], payments: [] },
+    "خیستہ رحمان": { entries: [], payments: [] },
+  },
+  masood: { entries: [], archives: [] },
+  loans: [],
+  recycleBin: [],
+};
+
+function getInitialData() {
+  const s = loadData();
+  if (!s) return initialState;
+  if (!s.ghareluSaudaArchives) s.ghareluSaudaArchives = [];
+  if (!s.personalArchives) s.personalArchives = [];
+  if (!s.fuelArchives) s.fuelArchives = [];
+  if (!s.gharAfraadArchives) s.gharAfraadArchives = [];
+  if (!s.masood) s.masood = { entries: [], archives: [] };
+  if (!s.masood.archives) s.masood.archives = [];
+  if (!s.recycleBin) s.recycleBin = [];
+  // Add new banks if missing
+  const newBanks = ["Bank Al-Habib — Bilal","Bank Al-Habib — Imran","Bank Al-Falah — Bilal Shah","Bank Al-Falah — Friends Mobile Center"];
+  newBanks.forEach(b => { if (!s.banks[b]) s.banks[b] = { balance: 0, transactions: [] }; });
+  // Remove old Bank Al-Habib if it exists (migrate)
+  if (s.banks["Bank Al-Habib"] && !s.banks["Bank Al-Habib — Bilal"].transactions.length) {
+    s.banks["Bank Al-Habib — Bilal"].balance = s.banks["Bank Al-Habib"].balance;
+    s.banks["Bank Al-Habib — Bilal"].transactions = s.banks["Bank Al-Habib"].transactions;
+    delete s.banks["Bank Al-Habib"];
+  }
+  return s;
+}
+
+const fmt = (n) => new Intl.NumberFormat("en-PK").format(Math.abs(n || 0));
+const todayStr = () => new Date().toISOString().split("T")[0];
+const dateLabel = (d) => d ? new Date(d).toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" }) : "";
+const uid = () => Date.now() + Math.floor(Math.random() * 9999);
+
+function sendToRecycleBin(d, item) {
+  if (!d.recycleBin) d.recycleBin = [];
+  d.recycleBin.push({ ...item, rbId: uid(), deletedAt: todayStr() });
+}
+
+function printSlip(title, rows, summary) {
+  const win = window.open("", "_blank");
+  if (!win) return;
+  const rowsHtml = rows.map(r => `<tr><td>${r.label}</td><td style="font-weight:700">${r.value}</td><td style="color:#888">${r.date||""}</td></tr>`).join("");
+  win.document.write(`<html><head><title>${title}</title><style>body{font-family:Arial;padding:24px}h2{color:#1a237e;border-bottom:2px solid #1a237e;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin-top:16px}th{background:#1a237e;color:#fff;padding:9px;text-align:left}td{padding:8px;border-bottom:1px solid #eee;font-size:13px}.sum{margin-top:20px;background:#f5f5f5;padding:14px;border-radius:8px;font-weight:700;font-size:14px}.foot{margin-top:30px;font-size:11px;color:#aaa;text-align:center}</style></head><body><h2>Bilal's All Records — ${title}</h2><p style="color:#999;font-size:12px">Printed: ${new Date().toLocaleString()}</p><table><thead><tr><th>Description</th><th>Amount (PKR)</th><th>Date</th></tr></thead><tbody>${rowsHtml}</tbody></table>${summary?`<div class="sum">${summary}</div>`:""}<div class="foot">Bilal's All Records — Private &amp; Confidential</div></body></html>`);
+  win.document.close(); win.print();
+}
+
+const S = {
+  app:{fontFamily:"'Segoe UI',Tahoma,sans-serif",background:"#f0f4f8",minHeight:"100vh",maxWidth:480,margin:"0 auto",paddingBottom:40},
+  homeHdr:{background:"linear-gradient(135deg,#1a237e,#283593,#1565c0)",padding:"22px 18px 18px"},
+  logo:{width:50,height:50,borderRadius:14,background:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,fontWeight:900,color:"#fff",border:"2px solid rgba(255,255,255,0.3)"},
+  worldCard:{borderRadius:16,padding:"16px 14px",cursor:"pointer",boxShadow:"0 4px 15px rgba(0,0,0,0.15)"},
+  quickBtn:{flex:1,padding:"9px 6px",borderRadius:12,border:"1.5px solid #c5cae9",background:"#fff",color:"#1a237e",fontSize:13,fontWeight:700,cursor:"pointer"},
+  balCard:{margin:"14px 16px 8px",background:"linear-gradient(135deg,#1a237e,#1565c0)",borderRadius:16,padding:"18px 20px",color:"#fff",boxShadow:"0 4px 15px rgba(26,35,126,0.3)"},
+  balLabel:{fontSize:12,opacity:0.8,marginBottom:4},
+  balAmt:{fontSize:26,fontWeight:900},
+  listItem:{background:"#fff",borderRadius:14,padding:"14px 16px",marginBottom:10,display:"flex",alignItems:"center",cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.06)"},
+  formCard:{margin:"8px 16px",background:"#fff",borderRadius:16,padding:"16px",boxShadow:"0 2px 8px rgba(0,0,0,0.06)"},
+  formTitle:{fontSize:14,fontWeight:700,color:"#1a237e",marginBottom:10},
+  inp:{width:"100%",padding:"11px 13px",borderRadius:10,border:"1.5px solid #e0e0e0",fontSize:14,marginBottom:10,boxSizing:"border-box",background:"#fafafa",outline:"none",fontFamily:"inherit"},
+  toggle:{display:"flex",gap:8,marginBottom:10},
+  tBtn:{flex:1,padding:"10px",borderRadius:10,border:"2px solid #e0e0e0",background:"#f8f8f8",cursor:"pointer",fontSize:14,fontWeight:600,color:"#555"},
+  tBtnIn:{background:"#e8f5e9",border:"2px solid #27ae60",color:"#27ae60"},
+  tBtnOut:{background:"#fdecea",border:"2px solid #e74c3c",color:"#e74c3c"},
+  addBtn:{flex:1,padding:"12px",borderRadius:12,border:"none",background:"linear-gradient(135deg,#1a237e,#1565c0)",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer"},
+  cancelBtn:{padding:"12px 16px",borderRadius:12,border:"1.5px solid #ccc",background:"#fff",color:"#555",fontSize:14,fontWeight:600,cursor:"pointer"},
+  cancelBtn2:{width:"100%",padding:"11px",borderRadius:10,border:"1.5px solid #ccc",background:"#fff",color:"#555",fontSize:13,fontWeight:600,cursor:"pointer",marginTop:8},
+  clearBtn:{width:"100%",padding:"12px",borderRadius:12,border:"none",background:"linear-gradient(135deg,#b71c1c,#e53935)",color:"#fff",fontSize:13,fontWeight:700,cursor:"pointer",marginBottom:0},
+  printBtn:{padding:"7px 12px",borderRadius:10,border:"1.5px solid #c5cae9",background:"#e8eaf6",color:"#1a237e",fontSize:12,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"},
+  txRow:{display:"flex",alignItems:"center",gap:8,padding:"10px 0",borderBottom:"1px solid #f5f5f5"},
+  editBtn:{background:"none",border:"none",cursor:"pointer",fontSize:14,padding:4},
+  delBtn:{background:"none",border:"none",cursor:"pointer",fontSize:14,padding:4,opacity:0.65},
+  bankCard:{background:"#fff",borderRadius:12,padding:"12px",cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.06)",border:"2px solid transparent"},
+  bankCardActive:{border:"2px solid #1565c0",background:"#e8f0fe"},
+  secTitle:{fontSize:13,fontWeight:700,color:"#1a237e",margin:"12px 0 8px"},
+  empty:{textAlign:"center",color:"#bbb",fontSize:14,padding:"20px 0"},
+  noteBox:{margin:"12px 16px 0",background:"#fff8e1",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#e65100",fontWeight:600,border:"1px solid #ffe082"},
+  warnBox:{background:"#fdecea",borderRadius:10,padding:"10px 14px",marginBottom:8,fontSize:13,color:"#c0392b",fontWeight:600},
+  tab:{flex:1,padding:"10px",border:"none",background:"transparent",cursor:"pointer",fontSize:13,fontWeight:600,color:"#555",borderRadius:10},
+  tabActive:{background:"#fff",color:"#1a237e",boxShadow:"0 2px 6px rgba(0,0,0,0.1)"},
+  filterBtn:{padding:"7px 12px",borderRadius:20,border:"1.5px solid #e0e0e0",background:"#fff",color:"#555",fontSize:12,fontWeight:600,cursor:"pointer"},
+  filterBtnActive:{background:"#1a237e",color:"#fff",border:"1.5px solid #1a237e"},
+};
+
+function Hdr({ title, onBack }) {
+  return (
+    <div style={{background:"linear-gradient(135deg,#1a237e,#1565c0)",padding:"14px 16px",display:"flex",alignItems:"center",gap:12,position:"sticky",top:0,zIndex:10}}>
+      <button style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",borderRadius:8,padding:"6px 12px",cursor:"pointer",fontSize:14,fontWeight:600}} onClick={onBack}>← واپس</button>
+      <div style={{fontSize:17,fontWeight:800,color:"#fff"}}>{title}</div>
+    </div>
+  );
+}
+
+function App() {
+  const [data, setData] = useState(getInitialData);
+  const [world, setWorld] = useState("home");
+  const [subPage, setSubPage] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [loginScreen, setLoginScreen] = useState("login"); // login | forgot
+
+  useEffect(() => { saveData(data); }, [data]);
+  const upd = (fn) => setData(prev => { const n = JSON.parse(JSON.stringify(prev)); fn(n); return n; });
+  const totalBal = Object.values(data.banks).reduce((s,b) => s+b.balance, 0);
+  const totalExp = [...Object.values(data.gharAfraad).flat(),...data.ghareluSauda,...data.personalExpenses,...data.fuel].reduce((s,e) => s+(e.amount||0), 0);
+  const totalIn = Object.values(data.banks).flatMap(b=>b.transactions.filter(t=>t.type==="receive")).reduce((s,t)=>s+t.amount,0);
+  const totalOut = Object.values(data.banks).flatMap(b=>b.transactions.filter(t=>t.type==="send")).reduce((s,t)=>s+t.amount,0);
+
+  if (!isLoggedIn) {
+    if (loginScreen === "forgot") return <ForgotScreen setLoginScreen={setLoginScreen} />;
+    return <LoginScreen setIsLoggedIn={setIsLoggedIn} setLoginScreen={setLoginScreen} />;
+  }
+
+  if (world==="home") return <Home data={data} upd={upd} setWorld={setWorld} setSubPage={setSubPage} totalBal={totalBal} totalExp={totalExp} totalIn={totalIn} totalOut={totalOut} setIsLoggedIn={setIsLoggedIn}/>;
+  if (world==="business") return <BusinessWorld data={data} upd={upd} subPage={subPage} setSubPage={setSubPage} setWorld={setWorld}/>;
+  if (world==="agri") return <AgriWorld data={data} upd={upd} subPage={subPage} setSubPage={setSubPage} setWorld={setWorld}/>;
+  if (world==="masood") return <MasoodWorld data={data} upd={upd} setWorld={setWorld}/>;
+  if (world==="loans") return <LoansWorld data={data} upd={upd} setWorld={setWorld}/>;
+  if (world==="search") return <SearchWorld data={data} setWorld={setWorld}/>;
+  if (world==="history") return <HistoryWorld data={data} upd={upd} setWorld={setWorld}/>;
+  if (world==="recyclebin") return <RecycleBinWorld data={data} upd={upd} setWorld={setWorld}/>;
+  if (world==="settings") return <SettingsScreen setWorld={setWorld} setIsLoggedIn={setIsLoggedIn} data={data} upd={upd}/>;
+  return null;
+}
+
+function Home({ data, upd, setWorld, setSubPage, totalBal, totalExp, setIsLoggedIn }) {
+  const binCount = (data.recycleBin||[]).length;
+  const worlds = [
+    {id:"business",icon:"💱",title:"Business & گھر",sub:"Transactions • گھر • Expenses",g:["#1a237e","#1565c0"],stat:`Balance: PKR ${fmt(totalBal)}`},
+    {id:"agri",icon:"🌾",title:"Agriculture",sub:"میر زمان • خیستہ رحمان",g:["#1b5e20","#2e7d32"],stat:"کھیتوں کا حساب"},
+    {id:"masood",icon:"👨",title:"مسعود بھائی",sub:"خرچہ • بقایا",g:["#4a148c","#6a1b9a"],stat:`خرچہ: PKR ${fmt(data.masood.entries.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0))}`},
+    {id:"loans",icon:"💰",title:"Loans",sub:"قرض • بقایا • واپسی",g:["#b71c1c","#c62828"],stat:`بقایا: PKR ${fmt(data.loans.reduce((s,l)=>s+(l.amount-(l.paid||0)),0))}`},
+  ];
+  return (
+    <div style={S.app}>
+      <div style={S.homeHdr}>
+        <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:18}}>
+          {(() => { const auth = getAuth(); return auth.profilePic
+            ? <img src={auth.profilePic} style={{width:50,height:50,borderRadius:14,objectFit:"cover",border:"2px solid rgba(255,255,255,0.5)"}} alt="profile"/>
+            : <div style={S.logo}>BAR</div>; })()}
+          <div style={{flex:1}}>
+            <div style={{fontSize:22,fontWeight:900,color:"#fff"}}>Bilal's All Records</div>
+            <div style={{fontSize:13,color:"rgba(255,255,255,0.75)"}}>مکمل حساب کتاب</div>
+          </div>
+          <div style={{display:"flex",gap:8}}>
+            <button style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:12,fontWeight:700}} onClick={()=>setWorld("settings")}>⚙️</button>
+            <button style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:12,fontWeight:700}} onClick={()=>setIsLoggedIn(false)}>🔒 Logout</button>
+          </div>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+          {[["🏦 کل Bank Balance",`PKR ${fmt(totalBal)}`,"#4fc3f7"],["💸 کل خرچہ",`PKR ${fmt(totalExp)}`,"#ef9a9a"]].map(([l,v,c])=>(
+            <div key={l} style={{background:"rgba(255,255,255,0.13)",borderRadius:12,padding:"10px 12px"}}>
+              <div style={{fontSize:11,color:"rgba(255,255,255,0.7)",marginBottom:3}}>{l}</div>
+              <div style={{fontSize:15,fontWeight:800,color:c}}>{v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{display:"flex",gap:8,padding:"12px 16px 4px"}}>
+        <button style={S.quickBtn} onClick={()=>setWorld("search")}>🔍 Search</button>
+        <button style={S.quickBtn} onClick={()=>setWorld("history")}>📋 History</button>
+        <button style={{...S.quickBtn,color:"#e74c3c",border:"1.5px solid #fbbaba"}} onClick={()=>setWorld("recyclebin")}>🗑 Bin{binCount>0?` (${binCount})`:""}</button>
+      </div>
+      <div style={{padding:"4px 16px 8px",display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+        {worlds.map(w=>(
+          <div key={w.id} style={{...S.worldCard,background:`linear-gradient(135deg,${w.g[0]},${w.g[1]})`}} onClick={()=>{setWorld(w.id);setSubPage(null);}}>
+            <div style={{fontSize:26,marginBottom:6}}>{w.icon}</div>
+            <div style={{fontSize:14,fontWeight:800,color:"#fff"}}>{w.title}</div>
+            <div style={{fontSize:11,color:"rgba(255,255,255,0.75)",margin:"3px 0 8px"}}>{w.sub}</div>
+            <div style={{fontSize:12,color:"rgba(255,255,255,0.9)",fontWeight:700}}>{w.stat}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BusinessWorld({ data, upd, subPage, setSubPage, setWorld }) {
+  const deduct=(d,amount,bankName)=>{if(bankName&&d.banks[bankName])d.banks[bankName].balance-=amount;};
+  const arcAndClear=(d,key,archKey)=>{const entries=d[key];const total=entries.reduce((s,e)=>s+e.amount,0);d[archKey].push({id:uid(),label:todayStr()+" تک",total,entries:[...entries],date:todayStr()});d[key]=[];};
+  const sections=[
+    {id:"banks",icon:"🏦",title:"Bank Accounts",sub:"7 banks • Balance & Transactions"},
+    {id:"transactions",icon:"💱",title:"Business Transactions",sub:"Receiving & Sending"},
+    {id:"gharAfraad",icon:"🏠",title:"گھر کے افراد",sub:"بابا، اماں، بیویاں..."},
+    {id:"ghareluSauda",icon:"🛒",title:"گھریلو سودا",sub:"راشن وغیرہ"},
+    {id:"personal",icon:"👤",title:"Personal Expenses",sub:"ذاتی اخراجات"},
+    {id:"fuel",icon:"🏍️",title:"Motorcycle Fuel",sub:"ایندھن"},
+  ];
+  if (subPage==="banks") return <BanksPage data={data} upd={upd} setSubPage={setSubPage}/>;
+  if (subPage==="transactions") return <TransactionsPage data={data} upd={upd} setSubPage={setSubPage}/>;
+  if (subPage==="gharAfraad") return <GharAfraadPage data={data} upd={upd} setSubPage={setSubPage}/>;
+  if (subPage==="ghareluSauda") return <LedgerPage title="🛒 گھریلو سودا" entries={data.ghareluSauda} archives={data.ghareluSaudaArchives}
+    onAdd={e=>upd(d=>{d.ghareluSauda.push(e);deduct(d,e.amount,e.bankName);})}
+    onEdit={(id,e)=>upd(d=>{const i=d.ghareluSauda.findIndex(x=>x.id===id);if(i>=0)d.ghareluSauda[i]={...d.ghareluSauda[i],...e};})}
+    onDelete={id=>upd(d=>{const e=d.ghareluSauda.find(x=>x.id===id);if(e)sendToRecycleBin(d,{section:"🛒 گھریلو سودا",type:"expense",amount:e.amount,note:e.description||"",date:e.date,key:"ghareluSauda",original:{...e}});d.ghareluSauda=d.ghareluSauda.filter(x=>x.id!==id);})}
+    onClear={()=>upd(d=>arcAndClear(d,"ghareluSauda","ghareluSaudaArchives"))}
+    banks={Object.keys(data.banks)} setSubPage={setSubPage} showDesc={true}/>;
+  if (subPage==="personal") return <LedgerPage title="👤 Personal Expenses" entries={data.personalExpenses} archives={data.personalArchives}
+    onAdd={e=>upd(d=>{d.personalExpenses.push(e);deduct(d,e.amount,e.bankName);})}
+    onEdit={(id,e)=>upd(d=>{const i=d.personalExpenses.findIndex(x=>x.id===id);if(i>=0)d.personalExpenses[i]={...d.personalExpenses[i],...e};})}
+    onDelete={id=>upd(d=>{const e=d.personalExpenses.find(x=>x.id===id);if(e)sendToRecycleBin(d,{section:"👤 Personal Expenses",type:"expense",amount:e.amount,note:e.description||"",date:e.date,key:"personalExpenses",original:{...e}});d.personalExpenses=d.personalExpenses.filter(x=>x.id!==id);})}
+    onClear={()=>upd(d=>arcAndClear(d,"personalExpenses","personalArchives"))}
+    banks={Object.keys(data.banks)} setSubPage={setSubPage} showDesc={true}/>;
+  if (subPage==="fuel") return <LedgerPage title="🏍️ Fuel" entries={data.fuel} archives={data.fuelArchives}
+    onAdd={e=>upd(d=>{d.fuel.push(e);deduct(d,e.amount,e.bankName);})}
+    onEdit={(id,e)=>upd(d=>{const i=d.fuel.findIndex(x=>x.id===id);if(i>=0)d.fuel[i]={...d.fuel[i],...e};})}
+    onDelete={id=>upd(d=>{const e=d.fuel.find(x=>x.id===id);if(e)sendToRecycleBin(d,{section:"🏍️ Fuel",type:"expense",amount:e.amount,note:e.description||"",date:e.date,key:"fuel",original:{...e}});d.fuel=d.fuel.filter(x=>x.id!==id);})}
+    onClear={()=>upd(d=>arcAndClear(d,"fuel","fuelArchives"))}
+    banks={Object.keys(data.banks)} setSubPage={setSubPage} showDesc={false}/>;
+  const totalBal=Object.values(data.banks).reduce((s,b)=>s+b.balance,0);
+  return (
+    <div style={S.app}>
+      <Hdr title="💱 Business & گھر" onBack={()=>setWorld("home")}/>
+      <div style={S.balCard}><div style={S.balLabel}>کل Bank Balance</div><div style={S.balAmt}>PKR {fmt(totalBal)}</div></div>
+      <div style={{margin:"8px 16px"}}>
+        {sections.map(s=>(
+          <div key={s.id} style={S.listItem} onClick={()=>setSubPage(s.id)}>
+            <span style={{fontSize:22,marginRight:12}}>{s.icon}</span>
+            <div style={{flex:1}}><div style={{fontSize:15,fontWeight:700}}>{s.title}</div><div style={{fontSize:12,color:"#888",marginTop:2}}>{s.sub}</div></div>
+            <span style={{fontSize:22,color:"#bbb"}}>›</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BanksPage({ data, upd, setSubPage }) {
+  const [sel, setSel] = useState(null);
+  const [form, setForm] = useState({type:"receive",amount:"",note:"",date:todayStr()});
+  const [editId, setEditId] = useState(null);
+  const [search, setSearch] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [clearBankName, setClearBankName] = useState(null);
+  const totalBal = Object.values(data.banks).reduce((s,b)=>s+b.balance,0);
+
+  const handleSave = () => {
+    if (!form.amount||!sel) return;
+    const amt = parseFloat(form.amount);
+    upd(d=>{
+      const bank=d.banks[sel];
+      if (editId) {
+        const old=bank.transactions.find(t=>t.id===editId);
+        if (old) old.type==="receive"?bank.balance-=old.amount:bank.balance+=old.amount;
+        bank.transactions=bank.transactions.map(t=>t.id===editId?{...t,type:form.type,amount:amt,note:form.note,date:form.date}:t);
+      } else {
+        bank.transactions.push({id:uid(),type:form.type,amount:amt,note:form.note,date:form.date});
+      }
+      form.type==="receive"?bank.balance+=amt:bank.balance-=amt;
+    });
+    setForm({type:"receive",amount:"",note:"",date:todayStr()}); setEditId(null);
+  };
+
+  const handleDelete = (bankName, txId) => upd(d=>{
+    const bank=d.banks[bankName];
+    const tx=bank.transactions.find(t=>t.id===txId);
+    if (tx) {
+      tx.type==="receive"?bank.balance-=tx.amount:bank.balance+=tx.amount;
+      sendToRecycleBin(d,{section:`🏦 ${bankName}`,type:tx.type,amount:tx.amount,note:tx.note||"",date:tx.date,key:"bank",bankName,original:{...tx}});
+    }
+    bank.transactions=bank.transactions.filter(t=>t.id!==txId);
+  });
+
+  const doClearBank = (bankName) => {
+    upd(d=>{
+      d.banks[bankName].transactions.forEach(tx=>sendToRecycleBin(d,{section:`🏦 ${bankName}`,type:tx.type,amount:tx.amount,note:tx.note||"",date:tx.date,key:"bank",bankName,original:{...tx}}));
+      d.banks[bankName].transactions=[];
+      d.banks[bankName].balance=0;
+    });
+    setClearBankName(null);
+  };
+
+  const filtered = (bn) => {
+    const txs=data.banks[bn]?data.banks[bn].transactions:[];
+    return [...txs].filter(t=>!search||(t.note&&t.note.toLowerCase().includes(search.toLowerCase()))||(t.date&&t.date.includes(search))).reverse();
+  };
+
+  return (
+    <div style={S.app}>
+      <Hdr title="🏦 Bank Accounts" onBack={()=>setSubPage(null)}/>
+      <div style={S.balCard}><div style={S.balLabel}>سب Accounts کا Total Balance</div><div style={S.balAmt}>PKR {fmt(totalBal)}</div></div>
+      <input style={{...S.inp,margin:"8px 16px",width:"calc(100% - 32px)"}} placeholder="🔍 Search..." value={search} onChange={e=>setSearch(e.target.value)}/>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,padding:"0 16px 8px"}}>
+        {Object.entries(data.banks).map(([name,b])=>(
+          <div key={name} style={{...S.bankCard,...(sel===name?S.bankCardActive:{})}}>
+            <div onClick={()=>setSel(sel===name?null:name)} style={{cursor:"pointer"}}>
+              <div style={{fontSize:13,fontWeight:700,marginBottom:4}}>{name}</div>
+              <div style={{fontSize:15,fontWeight:800,color:b.balance>=0?"#27ae60":"#e74c3c"}}>PKR {fmt(b.balance)}</div>
+            </div>
+            {clearBankName===name?(
+              <div style={{marginTop:8}}>
+                <div style={{fontSize:11,color:"#c0392b",marginBottom:4,fontWeight:600}}>⚠️ Confirm Clear?</div>
+                <div style={{display:"flex",gap:4}}>
+                  <button style={{flex:1,padding:"4px",borderRadius:6,border:"none",background:"#e74c3c",color:"#fff",fontSize:11,fontWeight:700,cursor:"pointer"}} onClick={()=>doClearBank(name)}>✓ Yes</button>
+                  <button style={{flex:1,padding:"4px",borderRadius:6,border:"1px solid #ccc",background:"#fff",color:"#555",fontSize:11,fontWeight:700,cursor:"pointer"}} onClick={()=>setClearBankName(null)}>✗ No</button>
+                </div>
+              </div>
+            ):(
+              <button style={{marginTop:8,width:"100%",padding:"5px",borderRadius:8,border:"1px solid #e74c3c",background:"#fff5f5",color:"#e74c3c",fontSize:11,fontWeight:700,cursor:"pointer"}}
+                onClick={e=>{e.stopPropagation();setClearBankName(name);}}>🗑 Clear</button>
+            )}
+          </div>
+        ))}
+      </div>
+      {sel && (
+        <div style={S.formCard}>
+          <div style={{display:"flex",justifyContent:"space-between",marginBottom:10}}>
+            <div style={S.formTitle}>{sel} — {editId?"Edit":"New"}</div>
+            <button style={S.printBtn} onClick={()=>printSlip(`${sel}`,data.banks[sel].transactions.map(t=>({label:`${t.type==="receive"?"Receive":"Send"} — ${t.note||"—"}`,value:`${t.type==="receive"?"+":"-"}PKR ${fmt(t.amount)}`,date:dateLabel(t.date)})),`Balance: PKR ${fmt(data.banks[sel].balance)}`)}>🖨 Print</button>
+          </div>
+          <div style={S.toggle}>
+            <button style={{...S.tBtn,...(form.type==="receive"?S.tBtnIn:{})}} onClick={()=>setForm(f=>({...f,type:"receive"}))}>+ Receive</button>
+            <button style={{...S.tBtn,...(form.type==="send"?S.tBtnOut:{})}} onClick={()=>setForm(f=>({...f,type:"send"}))}>− Send</button>
+          </div>
+          <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+          <input style={S.inp} placeholder="Note" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))}/>
+          <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+          <div style={{display:"flex",gap:8}}>
+            <button style={S.addBtn} onClick={handleSave}>{editId?"✓ Update":"✓ Add"}</button>
+            {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({type:"receive",amount:"",note:"",date:todayStr()});}}>✗</button>}
+          </div>
+          <div style={{marginTop:14}}>
+            {filtered(sel).length===0?<div style={S.empty}>کوئی transaction نہیں</div>
+              :filtered(sel).map(tx=>(
+              <div key={tx.id} style={S.txRow}>
+                <div style={{fontSize:18,fontWeight:900,color:tx.type==="receive"?"#27ae60":"#e74c3c",width:22}}>{tx.type==="receive"?"+":"−"}</div>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:14,fontWeight:700}}>PKR {fmt(tx.amount)}</div>
+                  <div style={{fontSize:12,color:"#888"}}>{tx.note||"—"} • {dateLabel(tx.date)}</div>
+                </div>
+                <button style={S.editBtn} onClick={()=>{setEditId(tx.id);setForm({type:tx.type,amount:String(tx.amount),note:tx.note||"",date:tx.date});}}>✏️</button>
+                <button style={S.delBtn} onClick={()=>handleDelete(sel,tx.id)}>🗑</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TransactionsPage({ data, upd, setSubPage }) {
+  const [form, setForm] = useState({type:"receive",bank:"UBL",customerName:"",accountNo:"",amount:"",note:"",date:todayStr()});
+  const [editId, setEditId] = useState(null);
+  const [search, setSearch] = useState("");
+  const [dateFilter, setDateFilter] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
+  const allTx=Object.entries(data.banks).flatMap(([bank,b])=>b.transactions.map(t=>({...t,bank}))).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const filtered=allTx.filter(t=>(!search||(t.customerName&&t.customerName.toLowerCase().includes(search.toLowerCase()))||(t.accountNo&&t.accountNo.includes(search))||(t.note&&t.note.toLowerCase().includes(search.toLowerCase())))&&(!dateFilter||t.date===dateFilter));
+  const weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-7);
+  const weekSend=allTx.filter(t=>t.type==="send"&&new Date(t.date)>=weekAgo);
+
+  const handleSave=()=>{
+    if(!form.amount)return;
+    const amt=parseFloat(form.amount);
+    upd(d=>{
+      const bank=d.banks[form.bank];
+      if(editId){
+        const old=bank.transactions.find(t=>t.id===editId);
+        if(old)old.type==="receive"?bank.balance-=old.amount:bank.balance+=old.amount;
+        bank.transactions=bank.transactions.map(t=>t.id===editId?{...t,type:form.type,amount:amt,customerName:form.customerName,accountNo:form.accountNo,note:form.note,date:form.date}:t);
+      }else{
+        bank.transactions.push({id:uid(),type:form.type,amount:amt,customerName:form.customerName,accountNo:form.accountNo,note:form.note,date:form.date});
+      }
+      form.type==="receive"?bank.balance+=amt:bank.balance-=amt;
+    });
+    setForm(f=>({...f,customerName:"",accountNo:"",amount:"",note:""}));setEditId(null);
+  };
+
+  const handleDelete=(tx)=>upd(d=>{
+    const bank=d.banks[tx.bank];
+    const t=bank.transactions.find(x=>x.id===tx.id);
+    if(t){
+      t.type==="receive"?bank.balance-=t.amount:bank.balance+=t.amount;
+      sendToRecycleBin(d,{section:`🏦 ${tx.bank}`,type:t.type,amount:t.amount,note:t.note||"",customerName:t.customerName||"",accountNo:t.accountNo||"",date:t.date,key:"bank",bankName:tx.bank,original:{...t}});
+    }
+    bank.transactions=bank.transactions.filter(x=>x.id!==tx.id);
+  });
+
+  return (
+    <div style={S.app}>
+      <Hdr title="💱 Business Transactions" onBack={()=>setSubPage(null)}/>
+      <div style={{display:"flex",gap:8,padding:"10px 16px 4px"}}>
+        {[["ہفتے Tx",weekSend.length],["Customers",new Set(weekSend.map(t=>t.customerName).filter(Boolean)).size],["Sent PKR",fmt(weekSend.reduce((s,t)=>s+t.amount,0))]].map(([l,v])=>(
+          <div key={l} style={{flex:1,background:"#fff",borderRadius:10,padding:"10px 8px",textAlign:"center",boxShadow:"0 2px 6px rgba(0,0,0,0.06)"}}>
+            <div style={{fontSize:10,color:"#888",marginBottom:3}}>{l}</div>
+            <div style={{fontSize:13,fontWeight:800,color:"#1a237e"}}>{v}</div>
+          </div>
+        ))}
+      </div>
+      <div style={S.formCard}>
+        <div style={{display:"flex",justifyContent:"space-between",marginBottom:10}}>
+          <div style={S.formTitle}>{editId?"Edit":"نیا"} Transaction</div>
+          <button style={S.printBtn} onClick={()=>printSlip("Transactions",filtered.map(t=>({label:`${t.type==="receive"?"Receive":"Send → "+t.customerName} — ${t.bank}`,value:`${t.type==="receive"?"+":"-"}PKR ${fmt(t.amount)}`,date:dateLabel(t.date)})),`Received: PKR ${fmt(filtered.filter(t=>t.type==="receive").reduce((s,t)=>s+t.amount,0))} | Sent: PKR ${fmt(filtered.filter(t=>t.type==="send").reduce((s,t)=>s+t.amount,0))}`)}>🖨 Print</button>
+        </div>
+        <div style={S.toggle}>
+          <button style={{...S.tBtn,...(form.type==="receive"?S.tBtnIn:{})}} onClick={()=>setForm(f=>({...f,type:"receive"}))}>+ Receive</button>
+          <button style={{...S.tBtn,...(form.type==="send"?S.tBtnOut:{})}} onClick={()=>setForm(f=>({...f,type:"send"}))}>− Send</button>
+        </div>
+        <select style={S.inp} value={form.bank} onChange={e=>setForm(f=>({...f,bank:e.target.value}))}>{Object.keys(data.banks).map(b=><option key={b}>{b}</option>)}</select>
+        {form.type==="send"&&<React.Fragment>
+          <input style={S.inp} placeholder="Customer نام" value={form.customerName} onChange={e=>setForm(f=>({...f,customerName:e.target.value}))}/>
+          <input style={S.inp} placeholder="Account Number" value={form.accountNo} onChange={e=>setForm(f=>({...f,accountNo:e.target.value}))}/>
+        </React.Fragment>}
+        <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+        <input style={S.inp} placeholder="Note" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))}/>
+        <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+        <div style={{display:"flex",gap:8}}>
+          <button style={S.addBtn} onClick={handleSave}>{editId?"✓ Update":"✓ Add"}</button>
+          {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({type:"receive",bank:"UBL",customerName:"",accountNo:"",amount:"",note:"",date:todayStr()});}}>✗</button>}
+        </div>
+      </div>
+      <div style={{padding:"0 16px",display:"flex",gap:8,marginBottom:8}}>
+        <input style={{...S.inp,flex:1,margin:0}} placeholder="🔍 Name / Account / Note..." value={search} onChange={e=>setSearch(e.target.value)}/>
+        <input style={{...S.inp,width:130,margin:0}} type="date" value={dateFilter} onChange={e=>setDateFilter(e.target.value)}/>
+      </div>
+      <div style={{margin:"0 16px 8px"}}>
+        {confirmClear&&<div style={S.warnBox}>⚠️ تمام banks کی سب transactions clear ہو جائیں گی!</div>}
+        <button style={S.clearBtn} onClick={()=>{if(!confirmClear){setConfirmClear(true);return;}upd(d=>{Object.keys(d.banks).forEach(b=>{d.banks[b].transactions.forEach(tx=>sendToRecycleBin(d,{section:`🏦 ${b}`,type:tx.type,amount:tx.amount,note:tx.note||"",date:tx.date,key:"bank",bankName:b,original:{...tx}}));d.banks[b].transactions=[];d.banks[b].balance=0;});});setConfirmClear(false);}}>{confirmClear?"✅ Confirm — سب Clear کریں":"🗑 تمام Transactions Clear کریں"}</button>
+        {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+      </div>
+      <div style={{margin:"0 16px"}}>
+        {filtered.length===0?<div style={S.empty}>کوئی transaction نہیں</div>
+          :filtered.map(tx=>(
+          <div key={tx.id} style={S.txRow}>
+            <div style={{fontSize:18,fontWeight:900,color:tx.type==="receive"?"#27ae60":"#e74c3c",width:22}}>{tx.type==="receive"?"+":"−"}</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:700}}>PKR {fmt(tx.amount)} — {tx.bank}</div>
+              <div style={{fontSize:12,color:"#888"}}>{tx.customerName||""}{tx.accountNo?" • "+tx.accountNo:""}{tx.note?" • "+tx.note:""}</div>
+              <div style={{fontSize:11,color:"#aaa"}}>{dateLabel(tx.date)}</div>
+            </div>
+            <button style={S.editBtn} onClick={()=>{setEditId(tx.id);setForm({type:tx.type,bank:tx.bank,customerName:tx.customerName||"",accountNo:tx.accountNo||"",amount:String(tx.amount),note:tx.note||"",date:tx.date});}}>✏️</button>
+            <button style={S.delBtn} onClick={()=>handleDelete(tx)}>🗑</button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function GharAfraadPage({ data, upd, setSubPage }) {
+  const [sel, setSel] = useState(null);
+  const [form, setForm] = useState({amount:"",note:"",date:todayStr(),bankName:""});
+  const [editId, setEditId] = useState(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const afraad=Object.keys(data.gharAfraad);
+  const totalGiven=afraad.reduce((s,f)=>s+data.gharAfraad[f].reduce((ss,e)=>ss+e.amount,0),0);
+
+  const handleSave=()=>{
+    if(!form.amount||!sel)return;
+    const amt=parseFloat(form.amount);
+    upd(d=>{
+      if(editId){
+        const i=d.gharAfraad[sel].findIndex(e=>e.id===editId);
+        if(i>=0)d.gharAfraad[sel][i]={...d.gharAfraad[sel][i],amount:amt,note:form.note,date:form.date};
+      }else{
+        d.gharAfraad[sel].push({id:uid(),amount:amt,note:form.note,date:form.date});
+        if(form.bankName&&d.banks[form.bankName])d.banks[form.bankName].balance-=amt;
+      }
+    });
+    setForm({amount:"",note:"",date:todayStr(),bankName:""});setEditId(null);
+  };
+
+  const handleDelete=(fard,eId)=>upd(d=>{
+    const e=d.gharAfraad[fard].find(x=>x.id===eId);
+    if(e)sendToRecycleBin(d,{section:`🏠 ${fard}`,type:"expense",amount:e.amount,note:e.note||"",date:e.date,key:"gharAfraad",fard,original:{...e}});
+    d.gharAfraad[fard]=d.gharAfraad[fard].filter(x=>x.id!==eId);
+  });
+
+  const handleClear=()=>{
+    if(!confirmClear){setConfirmClear(true);return;}
+    upd(d=>{
+      const all=Object.entries(d.gharAfraad).flatMap(([name,es])=>es.map(e=>({...e,fard:name})));
+      d.gharAfraadArchives.push({id:uid(),label:todayStr()+" تک",total:all.reduce((s,e)=>s+e.amount,0),entries:all,date:todayStr()});
+      Object.keys(d.gharAfraad).forEach(f=>{d.gharAfraad[f]=[];});
+    });
+    setConfirmClear(false);setSel(null);
+  };
+
+  return (
+    <div style={S.app}>
+      <Hdr title="🏠 گھر کے افراد" onBack={()=>setSubPage(null)}/>
+      <div style={{...S.balCard,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <div><div style={S.balLabel}>کل دیا گیا</div><div style={S.balAmt}>PKR {fmt(totalGiven)}</div></div>
+        <button style={S.printBtn} onClick={()=>printSlip("گھر کے افراد",afraad.flatMap(f=>data.gharAfraad[f].map(e=>({label:`${f} — ${e.note||"—"}`,value:`PKR ${fmt(e.amount)}`,date:dateLabel(e.date)}))),`کل: PKR ${fmt(totalGiven)}`)}>🖨 Print</button>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,padding:"8px 16px"}}>
+        {afraad.map(f=>{
+          const t=data.gharAfraad[f].reduce((s,e)=>s+e.amount,0);
+          return <div key={f} style={{...S.bankCard,...(sel===f?S.bankCardActive:{})}} onClick={()=>setSel(sel===f?null:f)}>
+            <div style={{fontSize:13,fontWeight:700,marginBottom:4}}>{f}</div>
+            <div style={{fontSize:14,fontWeight:800,color:"#e74c3c"}}>PKR {fmt(t)}</div>
+          </div>;
+        })}
+      </div>
+      <div style={{margin:"4px 16px"}}>
+        {confirmClear&&<div style={S.warnBox}>تمام افراد کا حساب archive ہو جائے گا۔</div>}
+        <button style={S.clearBtn} onClick={handleClear}>{confirmClear?"✅ Confirm — نیا شروع کریں":"🔄 حساب بند کریں — نیا شروع کریں"}</button>
+        {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+      </div>
+      {sel&&(
+        <div style={S.formCard}>
+          <div style={S.formTitle}>{sel} — {editId?"Edit":"دیں"}</div>
+          <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+          <input style={S.inp} placeholder="Note / وجہ" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))}/>
+          <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+          {!editId&&<select style={S.inp} value={form.bankName} onChange={e=>setForm(f=>({...f,bankName:e.target.value}))}>
+            <option value="">Bank سے minus (optional)</option>
+            {Object.keys(data.banks).map(b=><option key={b}>{b}</option>)}
+          </select>}
+          <div style={{display:"flex",gap:8}}>
+            <button style={S.addBtn} onClick={handleSave}>{editId?"✓ Update":"✓ Add"}</button>
+            {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({amount:"",note:"",date:todayStr(),bankName:""});}}>✗</button>}
+          </div>
+          <div style={{marginTop:12}}>
+            {data.gharAfraad[sel].length===0?<div style={S.empty}>کوئی entry نہیں</div>
+              :[...data.gharAfraad[sel]].reverse().map(e=>(
+              <div key={e.id} style={S.txRow}>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:14,fontWeight:700}}>PKR {fmt(e.amount)}</div>
+                  <div style={{fontSize:12,color:"#888"}}>{e.note||"—"} • {dateLabel(e.date)}</div>
+                </div>
+                <button style={S.editBtn} onClick={()=>{setEditId(e.id);setForm({amount:String(e.amount),note:e.note||"",date:e.date,bankName:""});}}>✏️</button>
+                <button style={S.delBtn} onClick={()=>handleDelete(sel,e.id)}>🗑</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {data.gharAfraadArchives&&data.gharAfraadArchives.length>0&&(
+        <div style={{margin:"8px 16px"}}>
+          <div style={S.secTitle}>📂 پرانے Records</div>
+          {[...data.gharAfraadArchives].reverse().map((arc,i)=>(
+            <div key={i} style={{background:"#f0f4ff",borderRadius:10,padding:"10px 14px",marginBottom:8,fontSize:13}}>
+              <div style={{fontWeight:700,color:"#1a237e"}}>📅 {arc.label} — PKR {fmt(arc.total)}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LedgerPage({ title, entries, archives, onAdd, onEdit, onDelete, onClear, banks, setSubPage, showDesc }) {
+  const [form, setForm] = useState({amount:"",description:"",date:todayStr(),bankName:""});
+  const [editId, setEditId] = useState(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [showArc, setShowArc] = useState(false);
+  const [search, setSearch] = useState("");
+  const [dateFilter, setDateFilter] = useState("");
+  const total=entries.reduce((s,e)=>s+e.amount,0);
+  const filtered=[...entries].filter(e=>(!search||(e.description&&e.description.toLowerCase().includes(search.toLowerCase())))&&(!dateFilter||e.date===dateFilter)).reverse();
+
+  const handleSave=()=>{
+    if(!form.amount)return;
+    if(editId){onEdit(editId,{amount:parseFloat(form.amount),description:form.description,date:form.date});}
+    else{onAdd({id:uid(),amount:parseFloat(form.amount),description:form.description,date:form.date,bankName:form.bankName});}
+    setForm({amount:"",description:"",date:todayStr(),bankName:""});setEditId(null);
+  };
+
+  return (
+    <div style={S.app}>
+      <Hdr title={title} onBack={()=>setSubPage(null)}/>
+      <div style={{...S.balCard,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <div><div style={S.balLabel}>کل خرچہ</div><div style={S.balAmt}>PKR {fmt(total)}</div></div>
+        <div style={{display:"flex",gap:8}}>
+          <button style={S.printBtn} onClick={()=>printSlip(title,filtered.map(e=>({label:e.description||"—",value:`PKR ${fmt(e.amount)}`,date:dateLabel(e.date)})),`کل: PKR ${fmt(total)}`)}>🖨</button>
+          {archives&&archives.length>0&&<button style={S.printBtn} onClick={()=>setShowArc(!showArc)}>📂 {archives.length}</button>}
+        </div>
+      </div>
+      {showArc&&archives&&archives.length>0&&(
+        <div style={{margin:"0 16px 8px"}}>
+          {[...archives].reverse().map((arc,i)=>(
+            <div key={i} style={{background:"#f0f4ff",borderRadius:10,padding:"12px 14px",marginBottom:8,fontSize:13}}>
+              <div style={{fontWeight:700,color:"#1a237e"}}>📅 {arc.label} — PKR {fmt(arc.total)}</div>
+              {arc.entries.slice(0,3).map((e,j)=><div key={j} style={{color:"#555",marginTop:4}}>{e.description||"—"} • PKR {fmt(e.amount)} • {dateLabel(e.date)}</div>)}
+              {arc.entries.length>3&&<div style={{color:"#aaa",fontSize:11,marginTop:4}}>+ {arc.entries.length-3} مزید...</div>}
+            </div>
+          ))}
+        </div>
+      )}
+      <div style={S.formCard}>
+        <div style={S.formTitle}>{editId?"Edit":"نئی Entry"}</div>
+        <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+        {showDesc&&<input style={S.inp} placeholder="Description" value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))}/>}
+        <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+        {!editId&&<select style={S.inp} value={form.bankName} onChange={e=>setForm(f=>({...f,bankName:e.target.value}))}>
+          <option value="">Bank سے minus (optional)</option>
+          {banks.map(b=><option key={b}>{b}</option>)}
+        </select>}
+        <div style={{display:"flex",gap:8}}>
+          <button style={S.addBtn} onClick={handleSave}>{editId?"✓ Update":"✓ Add"}</button>
+          {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({amount:"",description:"",date:todayStr(),bankName:""});}}>✗</button>}
+        </div>
+      </div>
+      <div style={{margin:"4px 16px"}}>
+        {confirmClear&&<div style={S.warnBox}>حساب archive ہو کر نیا شروع ہوگا۔</div>}
+        <button style={S.clearBtn} onClick={()=>{if(!confirmClear){setConfirmClear(true);return;}onClear();setConfirmClear(false);}}>{confirmClear?"✅ Confirm — نیا شروع کریں":"🔄 حساب بند کریں — نیا شروع کریں"}</button>
+        {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+      </div>
+      <div style={{padding:"0 16px",display:"flex",gap:8,marginBottom:8}}>
+        <input style={{...S.inp,flex:1,margin:0}} placeholder="🔍 Search..." value={search} onChange={e=>setSearch(e.target.value)}/>
+        <input style={{...S.inp,width:130,margin:0}} type="date" value={dateFilter} onChange={e=>setDateFilter(e.target.value)}/>
+      </div>
+      <div style={{margin:"0 16px"}}>
+        <div style={S.secTitle}>موجودہ حساب ({filtered.length})</div>
+        {filtered.length===0?<div style={S.empty}>کوئی entry نہیں</div>
+          :filtered.map(e=>(
+          <div key={e.id} style={S.txRow}>
+            <div style={{flex:1}}>
+              <div style={{fontSize:14,fontWeight:700}}>PKR {fmt(e.amount)}</div>
+              <div style={{fontSize:12,color:"#888"}}>{e.description||"—"} • {dateLabel(e.date)}</div>
+            </div>
+            <button style={S.editBtn} onClick={()=>{setEditId(e.id);setForm({amount:String(e.amount),description:e.description||"",date:e.date,bankName:""});}}>✏️</button>
+            <button style={S.delBtn} onClick={()=>onDelete(e.id)}>🗑</button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AgriWorld({ data, upd, subPage, setSubPage, setWorld }) {
+  const [editName, setEditName] = useState(null);
+  const [newName, setNewName] = useState("");
+  const [addName, setAddName] = useState("");
+  const farmers=Object.keys(data.agriculture);
+  if(subPage&&farmers.includes(subPage))return <FarmerPage name={subPage} data={data} upd={upd} setSubPage={setSubPage}/>;
+  return (
+    <div style={S.app}>
+      <Hdr title="🌾 Agriculture" onBack={()=>setWorld("home")}/>
+      <div style={S.noteBox}>یہ section بالکل الگ ہے — Business balance سے کوئی تعلق نہیں</div>
+      <div style={{margin:"8px 16px"}}>
+        {farmers.map(f=>{
+          const total=data.agriculture[f].entries.reduce((s,e)=>s+e.amount,0);
+          const paid=data.agriculture[f].payments.reduce((s,p)=>s+p.amount,0);
+          return editName===f?(
+            <div key={f} style={{...S.listItem,flexDirection:"column",alignItems:"stretch",gap:8}}>
+              <input style={S.inp} value={newName} onChange={e=>setNewName(e.target.value)} placeholder="نیا نام" autoFocus/>
+              <div style={{display:"flex",gap:8}}>
+                <button style={S.addBtn} onClick={()=>{if(!newName.trim())return;upd(d=>{d.agriculture[newName.trim()]=d.agriculture[f];delete d.agriculture[f];});setEditName(null);}}>✓ Save</button>
+                <button style={S.cancelBtn} onClick={()=>setEditName(null)}>✗</button>
+              </div>
+            </div>
+          ):(
+            <div key={f} style={S.listItem}>
+              <span style={{fontSize:22,marginRight:12}}>👨‍🌾</span>
+              <div style={{flex:1}} onClick={()=>setSubPage(f)}>
+                <div style={{fontSize:15,fontWeight:700}}>{f}</div>
+                <div style={{fontSize:12,color:"#888"}}>خرچہ: PKR {fmt(total)} • دیا: PKR {fmt(paid)}</div>
+              </div>
+              <button style={S.editBtn} onClick={()=>{setEditName(f);setNewName(f);}}>✏️</button>
+              <button style={S.delBtn} onClick={()=>upd(d=>{delete d.agriculture[f];})}>🗑</button>
+              <span style={{fontSize:22,color:"#bbb",marginLeft:4}} onClick={()=>setSubPage(f)}>›</span>
+            </div>
+          );
+        })}
+        <div style={{...S.formCard,marginTop:12}}>
+          <div style={S.formTitle}>نیا زمیندار Add کریں</div>
+          <div style={{display:"flex",gap:8}}>
+            <input style={{...S.inp,flex:1,margin:0}} placeholder="زمیندار کا نام" value={addName} onChange={e=>setAddName(e.target.value)}/>
+            <button style={S.addBtn} onClick={()=>{if(!addName.trim())return;upd(d=>{d.agriculture[addName.trim()]={entries:[],payments:[]};});setAddName("");}}>+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FarmerPage({ name, data, upd, setSubPage }) {
+  const [tab, setTab] = useState("entries");
+  const [form, setForm] = useState({category:"بیج",amount:"",note:"",date:todayStr()});
+  const [payForm, setPayForm] = useState({amount:"",note:"",date:todayStr()});
+  const [editId, setEditId] = useState(null);
+  const cats=["بیج","دوائیں / سپرے","مزدوری","دیگر خرچے"];
+  const farmer=data.agriculture[name];
+  const totalExp=farmer.entries.reduce((s,e)=>s+e.amount,0);
+  const totalPaid=farmer.payments.reduce((s,p)=>s+p.amount,0);
+  const bakaya=totalExp-totalPaid;
+
+  const handleSaveEntry=()=>{
+    if(!form.amount)return;
+    upd(d=>{
+      if(editId){
+        const i=d.agriculture[name].entries.findIndex(e=>e.id===editId);
+        if(i>=0)d.agriculture[name].entries[i]={...d.agriculture[name].entries[i],category:form.category,amount:parseFloat(form.amount),note:form.note,date:form.date};
+      }else{
+        d.agriculture[name].entries.push({id:uid(),category:form.category,amount:parseFloat(form.amount),note:form.note,date:form.date});
+      }
+    });
+    setForm({category:"بیج",amount:"",note:"",date:todayStr()});setEditId(null);
+  };
+
+  return (
+    <div style={S.app}>
+      <Hdr title={`👨‍🌾 ${name}`} onBack={()=>setSubPage(null)}/>
+      <div style={{display:"flex",gap:8,padding:"10px 16px 4px"}}>
+        {[["کل خرچہ",fmt(totalExp),"#e74c3c"],["دیا",fmt(totalPaid),"#27ae60"],["بقایا",fmt(bakaya),"#e67e22"]].map(([l,v,c])=>(
+          <div key={l} style={{flex:1,background:"#fff",borderRadius:10,padding:"10px 8px",textAlign:"center",boxShadow:"0 2px 6px rgba(0,0,0,0.06)"}}>
+            <div style={{fontSize:10,color:"#888",marginBottom:3}}>{l}</div>
+            <div style={{fontSize:13,fontWeight:800,color:c}}>{v}</div>
+          </div>
+        ))}
+        <button style={{...S.printBtn,alignSelf:"center"}} onClick={()=>printSlip(name,[...farmer.entries.map(e=>({label:`${e.category} — ${e.note||"—"}`,value:`PKR ${fmt(e.amount)}`,date:dateLabel(e.date)})),...farmer.payments.map(p=>({label:`Payment — ${p.note||"—"}`,value:`+ PKR ${fmt(p.amount)}`,date:dateLabel(p.date)}))],`خرچہ: PKR ${fmt(totalExp)} | دیا: PKR ${fmt(totalPaid)} | بقایا: PKR ${fmt(bakaya)}`)}>🖨</button>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,padding:"8px 16px"}}>
+        {cats.map(cat=>{const t=farmer.entries.filter(e=>e.category===cat).reduce((s,e)=>s+e.amount,0);return <div key={cat} style={{background:"#fff",borderRadius:10,padding:"10px 12px",boxShadow:"0 1px 4px rgba(0,0,0,0.06)"}}><div style={{fontSize:11,color:"#555",marginBottom:3}}>{cat}</div><div style={{fontSize:13,fontWeight:800,color:"#1a237e"}}>PKR {fmt(t)}</div></div>;})}
+      </div>
+      <div style={{display:"flex",margin:"4px 16px",background:"#e8eaf6",borderRadius:12,padding:4}}>
+        {[["entries","خرچے"],["payments","Payments"]].map(([id,label])=>(
+          <button key={id} style={{...S.tab,...(tab===id?S.tabActive:{})}} onClick={()=>setTab(id)}>{label}</button>
+        ))}
+      </div>
+      {tab==="entries"&&(
+        <div style={S.formCard}>
+          <div style={S.formTitle}>{editId?"Edit":"نیا"} خرچہ</div>
+          <select style={S.inp} value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))}>{cats.map(c=><option key={c}>{c}</option>)}</select>
+          <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+          <input style={S.inp} placeholder="Note" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))}/>
+          <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+          <div style={{display:"flex",gap:8}}>
+            <button style={S.addBtn} onClick={handleSaveEntry}>{editId?"✓ Update":"✓ Add"}</button>
+            {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({category:"بیج",amount:"",note:"",date:todayStr()});}}>✗</button>}
+          </div>
+          <div style={{marginTop:12}}>
+            {[...farmer.entries].reverse().map(e=>(
+              <div key={e.id} style={S.txRow}>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:13,fontWeight:700}}>{e.category} — PKR {fmt(e.amount)}</div>
+                  <div style={{fontSize:12,color:"#888"}}>{e.note||"—"} • {dateLabel(e.date)}</div>
+                </div>
+                <button style={S.editBtn} onClick={()=>{setEditId(e.id);setForm({category:e.category,amount:String(e.amount),note:e.note||"",date:e.date});}}>✏️</button>
+                <button style={S.delBtn} onClick={()=>upd(d=>{const entry=d.agriculture[name].entries.find(x=>x.id===e.id);if(entry)sendToRecycleBin(d,{section:`🌾 ${name}`,type:"expense",amount:entry.amount,note:`${entry.category} — ${entry.note||"—"}`,date:entry.date,key:"agri",farmerName:name,original:{...entry}});d.agriculture[name].entries=d.agriculture[name].entries.filter(x=>x.id!==e.id);})}>🗑</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {tab==="payments"&&(
+        <div style={S.formCard}>
+          <div style={S.formTitle}>Payment دیں</div>
+          <input style={S.inp} type="number" placeholder="Amount" value={payForm.amount} onChange={e=>setPayForm(f=>({...f,amount:e.target.value}))}/>
+          <input style={S.inp} placeholder="Note" value={payForm.note} onChange={e=>setPayForm(f=>({...f,note:e.target.value}))}/>
+          <input style={S.inp} type="date" value={payForm.date} onChange={e=>setPayForm(f=>({...f,date:e.target.value}))}/>
+          <button style={{...S.addBtn,background:"#27ae60"}} onClick={()=>{if(!payForm.amount)return;upd(d=>{d.agriculture[name].payments.push({id:uid(),amount:parseFloat(payForm.amount),note:payForm.note,date:payForm.date});});setPayForm({amount:"",note:"",date:todayStr()});}}>✓ Payment Add</button>
+          <div style={{marginTop:12}}>
+            {[...farmer.payments].reverse().map(p=>(
+              <div key={p.id} style={S.txRow}>
+                <div style={{fontSize:16,color:"#27ae60",fontWeight:900,width:22}}>+</div>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:14,fontWeight:700}}>PKR {fmt(p.amount)}</div>
+                  <div style={{fontSize:12,color:"#888"}}>{p.note||"—"} • {dateLabel(p.date)}</div>
+                </div>
+                <button style={S.delBtn} onClick={()=>upd(d=>{d.agriculture[name].payments=d.agriculture[name].payments.filter(x=>x.id!==p.id);})}>🗑</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MasoodWorld({ data, upd, setWorld }) {
+  const [form, setForm] = useState({type:"expense",amount:"",description:"",date:todayStr()});
+  const [editId, setEditId] = useState(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const entries=data.masood.entries;
+  const totalExp=entries.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+  const totalRec=entries.filter(e=>e.type==="receive").reduce((s,e)=>s+e.amount,0);
+  const bakaya=totalExp-totalRec;
+
+  const handleSave=()=>{
+    if(!form.amount)return;
+    upd(d=>{
+      if(editId){const i=d.masood.entries.findIndex(e=>e.id===editId);if(i>=0)d.masood.entries[i]={...d.masood.entries[i],type:form.type,amount:parseFloat(form.amount),description:form.description,date:form.date};}
+      else{d.masood.entries.push({id:uid(),type:form.type,amount:parseFloat(form.amount),description:form.description,date:form.date});}
+    });
+    setForm({type:"expense",amount:"",description:"",date:todayStr()});setEditId(null);
+  };
+
+  const handleDelete=(eId)=>upd(d=>{
+    const e=d.masood.entries.find(x=>x.id===eId);
+    if(e)sendToRecycleBin(d,{section:"👨 مسعود بھائی",type:e.type,amount:e.amount,note:e.description||"",date:e.date,key:"masood",original:{...e}});
+    d.masood.entries=d.masood.entries.filter(x=>x.id!==eId);
+  });
+
+  const handleClear=()=>{
+    if(!confirmClear){setConfirmClear(true);return;}
+    upd(d=>{d.masood.archives.push({id:uid(),label:todayStr()+" تک",totalExp,totalRec,bakaya,entries:[...d.masood.entries],date:todayStr()});d.masood.entries=[];});
+    setConfirmClear(false);
+  };
+
+  return (
+    <div style={S.app}>
+      <Hdr title="👨 مسعود بھائی" onBack={()=>setWorld("home")}/>
+      <div style={S.noteBox}>یہ section بالکل الگ ہے</div>
+      <div style={{display:"flex",gap:8,padding:"10px 16px 4px"}}>
+        {[["کل خرچہ",fmt(totalExp),"#e74c3c"],["واپس",fmt(totalRec),"#27ae60"],["بقایا",fmt(bakaya),"#e67e22"]].map(([l,v,c])=>(
+          <div key={l} style={{flex:1,background:"#fff",borderRadius:10,padding:"10px 8px",textAlign:"center",boxShadow:"0 2px 6px rgba(0,0,0,0.06)"}}>
+            <div style={{fontSize:10,color:"#888",marginBottom:3}}>{l}</div>
+            <div style={{fontSize:13,fontWeight:800,color:c}}>{v}</div>
+          </div>
+        ))}
+        <button style={{...S.printBtn,alignSelf:"center"}} onClick={()=>printSlip("مسعود بھائی",entries.map(e=>({label:e.description||"—",value:`${e.type==="expense"?"-":"+"}PKR ${fmt(e.amount)}`,date:dateLabel(e.date)})),`خرچہ: PKR ${fmt(totalExp)} | واپس: PKR ${fmt(totalRec)} | بقایا: PKR ${fmt(bakaya)}`)}>🖨</button>
+      </div>
+      <div style={S.formCard}>
+        <div style={S.formTitle}>{editId?"Edit":"نئی Entry"}</div>
+        <div style={S.toggle}>
+          <button style={{...S.tBtn,...(form.type==="expense"?S.tBtnOut:{})}} onClick={()=>setForm(f=>({...f,type:"expense"}))}>− خرچہ</button>
+          <button style={{...S.tBtn,...(form.type==="receive"?S.tBtnIn:{})}} onClick={()=>setForm(f=>({...f,type:"receive"}))}>+ واپس آیا</button>
+        </div>
+        <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+        <input style={S.inp} placeholder="Description" value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))}/>
+        <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+        <div style={{display:"flex",gap:8}}>
+          <button style={S.addBtn} onClick={handleSave}>{editId?"✓ Update":"✓ Add"}</button>
+          {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({type:"expense",amount:"",description:"",date:todayStr()});}}>✗</button>}
+        </div>
+      </div>
+      <div style={{margin:"4px 16px"}}>
+        {confirmClear&&<div style={S.warnBox}>حساب archive ہو کر نیا شروع ہوگا۔</div>}
+        <button style={S.clearBtn} onClick={handleClear}>{confirmClear?"✅ Confirm":"🔄 حساب بند کریں — نیا شروع کریں"}</button>
+        {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+      </div>
+      <div style={{margin:"0 16px"}}>
+        {entries.length===0?<div style={S.empty}>کوئی entry نہیں</div>
+          :[...entries].reverse().map(e=>(
+          <div key={e.id} style={S.txRow}>
+            <div style={{fontSize:16,fontWeight:900,color:e.type==="expense"?"#e74c3c":"#27ae60",width:22}}>{e.type==="expense"?"−":"+"}</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:14,fontWeight:700}}>PKR {fmt(e.amount)}</div>
+              <div style={{fontSize:12,color:"#888"}}>{e.description||"—"} • {dateLabel(e.date)}</div>
+            </div>
+            <button style={S.editBtn} onClick={()=>{setEditId(e.id);setForm({type:e.type,amount:String(e.amount),description:e.description||"",date:e.date});}}>✏️</button>
+            <button style={S.delBtn} onClick={()=>handleDelete(e.id)}>🗑</button>
+          </div>
+        ))}
+      </div>
+      {data.masood.archives&&data.masood.archives.length>0&&(
+        <div style={{margin:"12px 16px"}}>
+          <div style={S.secTitle}>📂 پرانے Records</div>
+          {[...data.masood.archives].reverse().map((arc,i)=>(
+            <div key={i} style={{background:"#f9f0ff",borderRadius:10,padding:"10px 14px",marginBottom:8,fontSize:13}}>
+              <div style={{fontWeight:700}}>📅 {arc.label} — خرچہ: PKR {fmt(arc.totalExp)} | بقایا: PKR {fmt(arc.bakaya)}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LoansWorld({ data, upd, setWorld }) {
+  const [form, setForm] = useState({name:"",amount:"",note:"",date:todayStr()});
+  const [editId, setEditId] = useState(null);
+  const [selLoan, setSelLoan] = useState(null);
+  const [payForm, setPayForm] = useState({amount:"",note:"",date:todayStr()});
+  const [search, setSearch] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
+  const totalGiven=data.loans.reduce((s,l)=>s+l.amount,0);
+  const totalRec=data.loans.reduce((s,l)=>s+(l.paid||0),0);
+  const totalBakaya=totalGiven-totalRec;
+  const filtered=data.loans.filter(l=>!search||(l.name&&l.name.toLowerCase().includes(search.toLowerCase()))||(l.note&&l.note.toLowerCase().includes(search.toLowerCase())));
+
+  const handleSave=()=>{
+    if(!form.name||!form.amount)return;
+    upd(d=>{
+      if(editId){const i=d.loans.findIndex(l=>l.id===editId);if(i>=0)d.loans[i]={...d.loans[i],name:form.name,amount:parseFloat(form.amount),note:form.note,date:form.date};}
+      else{d.loans.push({id:uid(),name:form.name,amount:parseFloat(form.amount),note:form.note,date:form.date,payments:[],paid:0});}
+    });
+    setForm({name:"",amount:"",note:"",date:todayStr()});setEditId(null);
+  };
+
+  const handleDeleteLoan=(loanId)=>upd(d=>{
+    const l=d.loans.find(x=>x.id===loanId);
+    if(l)sendToRecycleBin(d,{section:"💰 Loan",type:"expense",amount:l.amount,note:l.name+(l.note?" — "+l.note:""),date:l.date,key:"loan",original:{...l}});
+    d.loans=d.loans.filter(x=>x.id!==loanId);
+  });
+
+  return (
+    <div style={S.app}>
+      <Hdr title="💰 Loans" onBack={()=>setWorld("home")}/>
+      <div style={S.noteBox}>یہ section بالکل الگ ہے</div>
+      <div style={{display:"flex",gap:8,padding:"10px 16px 4px"}}>
+        {[["کل دیا",fmt(totalGiven),"#e74c3c"],["واپس",fmt(totalRec),"#27ae60"],["بقایا",fmt(totalBakaya),"#e67e22"]].map(([l,v,c])=>(
+          <div key={l} style={{flex:1,background:"#fff",borderRadius:10,padding:"10px 8px",textAlign:"center",boxShadow:"0 2px 6px rgba(0,0,0,0.06)"}}>
+            <div style={{fontSize:10,color:"#888",marginBottom:3}}>{l}</div>
+            <div style={{fontSize:13,fontWeight:800,color:c}}>{v}</div>
+          </div>
+        ))}
+        <button style={{...S.printBtn,alignSelf:"center"}} onClick={()=>printSlip("Loans",data.loans.map(l=>({label:`${l.name} — ${l.note||"—"}`,value:`بقایا PKR ${fmt(l.amount-(l.paid||0))}`,date:dateLabel(l.date)})),`دیا: PKR ${fmt(totalGiven)} | واپس: PKR ${fmt(totalRec)} | بقایا: PKR ${fmt(totalBakaya)}`)}>🖨</button>
+      </div>
+      <div style={S.formCard}>
+        <div style={S.formTitle}>{editId?"Edit Loan":"نیا Loan"}</div>
+        <input style={S.inp} placeholder="جس کو دیا — نام" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))}/>
+        <input style={S.inp} type="number" placeholder="Amount" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/>
+        <input style={S.inp} placeholder="Note" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))}/>
+        <input style={S.inp} type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/>
+        <div style={{display:"flex",gap:8}}>
+          <button style={S.addBtn} onClick={handleSave}>{editId?"✓ Update":"✓ Add Loan"}</button>
+          {editId&&<button style={S.cancelBtn} onClick={()=>{setEditId(null);setForm({name:"",amount:"",note:"",date:todayStr()});}}>✗</button>}
+        </div>
+      </div>
+      <input style={{...S.inp,margin:"0 16px 8px",width:"calc(100% - 32px)"}} placeholder="🔍 نام سے search..." value={search} onChange={e=>setSearch(e.target.value)}/>
+      <div style={{margin:"0 16px 8px"}}>
+        {confirmClear&&<div style={S.warnBox}>⚠️ تمام loans delete ہو جائیں گے!</div>}
+        <button style={S.clearBtn} onClick={()=>{if(!confirmClear){setConfirmClear(true);return;}upd(d=>{d.loans.forEach(l=>sendToRecycleBin(d,{section:"💰 Loan",type:"expense",amount:l.amount,note:l.name+(l.note?" — "+l.note:""),date:l.date,key:"loan",original:{...l}}));d.loans=[];});setConfirmClear(false);}}>{confirmClear?"✅ Confirm — سب Clear کریں":"🗑 تمام Loans Clear کریں"}</button>
+        {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+      </div>
+      <div style={{margin:"0 16px"}}>
+        {filtered.length===0?<div style={S.empty}>کوئی loan نہیں</div>
+          :filtered.map(loan=>{
+          const bq=loan.amount-(loan.paid||0);
+          const isSel=selLoan===loan.id;
+          return (
+            <div key={loan.id}>
+              <div style={{...S.listItem,...(isSel?{background:"#f9f0ff",borderLeft:"3px solid #8e44ad"}:{})}} onClick={()=>setSelLoan(isSel?null:loan.id)}>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:15,fontWeight:700}}>{loan.name}</div>
+                  <div style={{fontSize:12,color:"#888"}}>{loan.note||"—"} • {dateLabel(loan.date)}</div>
+                  <div style={{fontSize:13,marginTop:3}}>
+                    <span style={{color:"#e74c3c"}}>دیا: PKR {fmt(loan.amount)}</span>
+                    <span style={{color:"#27ae60",marginLeft:8}}>واپس: PKR {fmt(loan.paid||0)}</span>
+                    <span style={{color:"#e67e22",marginLeft:8,fontWeight:700}}>بقایا: PKR {fmt(bq)}</span>
+                  </div>
+                </div>
+                <button style={S.editBtn} onClick={e=>{e.stopPropagation();setEditId(loan.id);setForm({name:loan.name,amount:String(loan.amount),note:loan.note||"",date:loan.date});}}>✏️</button>
+                <button style={S.delBtn} onClick={e=>{e.stopPropagation();handleDeleteLoan(loan.id);}}>🗑</button>
+              </div>
+              {isSel&&(
+                <div style={{background:"#f9f0ff",borderRadius:10,padding:"12px 14px",marginBottom:6}}>
+                  <div style={{fontSize:13,fontWeight:700,marginBottom:8,color:"#6a1b9a"}}>💰 واپسی add کریں</div>
+                  <input style={S.inp} type="number" placeholder="Amount" value={payForm.amount} onChange={e=>setPayForm(f=>({...f,amount:e.target.value}))}/>
+                  <div style={{display:"flex",gap:8}}>
+                    <input style={{...S.inp,flex:1,margin:0}} placeholder="Note" value={payForm.note} onChange={e=>setPayForm(f=>({...f,note:e.target.value}))}/>
+                    <input style={{...S.inp,width:130,margin:0}} type="date" value={payForm.date} onChange={e=>setPayForm(f=>({...f,date:e.target.value}))}/>
+                  </div>
+                  <button style={{...S.addBtn,background:"#27ae60",marginTop:8}} onClick={()=>{if(!payForm.amount)return;upd(d=>{const l=d.loans.find(x=>x.id===loan.id);if(l){if(!l.payments)l.payments=[];l.payments.push({id:uid(),amount:parseFloat(payForm.amount),note:payForm.note,date:payForm.date});l.paid=(l.paid||0)+parseFloat(payForm.amount);}});setPayForm({amount:"",note:"",date:todayStr()});}}>✓ واپسی Add</button>
+                  {loan.payments&&loan.payments.map(p=>(
+                    <div key={p.id} style={{...S.txRow,marginTop:8}}>
+                      <div style={{fontSize:16,color:"#27ae60",fontWeight:900,width:20}}>+</div>
+                      <div style={{flex:1}}>
+                        <div style={{fontSize:13,fontWeight:700}}>PKR {fmt(p.amount)}</div>
+                        <div style={{fontSize:11,color:"#888"}}>{p.note||"—"} • {dateLabel(p.date)}</div>
+                      </div>
+                      <button style={S.delBtn} onClick={()=>upd(d=>{const l=d.loans.find(x=>x.id===loan.id);l.payments=l.payments.filter(x=>x.id!==p.id);l.paid=(l.paid||0)-p.amount;})}>🗑</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function SearchWorld({ data, setWorld }) {
+  const [query, setQuery] = useState("");
+  const [dateFilter, setDateFilter] = useState("");
+  const [results, setResults] = useState([]);
+  const doSearch=()=>{
+    const q=query.toLowerCase().trim();
+    const res=[];
+    Object.entries(data.banks).forEach(([bank,b])=>b.transactions.forEach(t=>{
+      if((!q||(t.customerName&&t.customerName.toLowerCase().includes(q))||(t.note&&t.note.toLowerCase().includes(q))||(t.accountNo&&t.accountNo.includes(q)))&&(!dateFilter||t.date===dateFilter))
+        res.push({section:`🏦 ${bank}`,label:`${t.type==="receive"?"Receive":"Send"} — ${t.customerName||t.note||"—"}`,amount:t.amount,type:t.type,date:t.date,note:t.note||"",customerName:t.customerName||""});
+    }));
+    [["🛒 گھریلو سودا",data.ghareluSauda,"description"],["👤 Personal",data.personalExpenses,"description"],["🏍️ Fuel",data.fuel,"description"]].forEach(([sec,arr,field])=>
+      arr.forEach(e=>{if((!q||(e[field]&&e[field].toLowerCase().includes(q)))&&(!dateFilter||e.date===dateFilter))res.push({section:sec,label:e[field]||"—",amount:e.amount,type:"expense",date:e.date,note:e[field]||""});})
+    );
+    data.masood.entries.forEach(e=>{if((!q||(e.description&&e.description.toLowerCase().includes(q)))&&(!dateFilter||e.date===dateFilter))res.push({section:"👨 مسعود",label:e.description||"—",amount:e.amount,type:e.type,date:e.date,note:e.description||""});});
+    data.loans.forEach(l=>{if((!q||(l.name&&l.name.toLowerCase().includes(q))||(l.note&&l.note.toLowerCase().includes(q)))&&(!dateFilter||l.date===dateFilter))res.push({section:"💰 Loan",label:`${l.name} — ${l.note||"—"}`,amount:l.amount,type:"expense",date:l.date,note:l.note||""});});
+    setResults(res.sort((a,b)=>new Date(b.date)-new Date(a.date)));
+  };
+  return (
+    <div style={S.app}>
+      <Hdr title="🔍 Search" onBack={()=>setWorld("home")}/>
+      <div style={S.formCard}>
+        <input style={S.inp} placeholder="Name / Account / Note..." value={query} onChange={e=>setQuery(e.target.value)} autoFocus/>
+        <input style={S.inp} type="date" value={dateFilter} onChange={e=>setDateFilter(e.target.value)}/>
+        <div style={{display:"flex",gap:8}}>
+          <button style={S.addBtn} onClick={doSearch}>🔍 Search</button>
+          {results.length>0&&<button style={S.printBtn} onClick={()=>printSlip("Search Results",results.map(r=>({label:`${r.section} — ${r.label}`,value:`PKR ${fmt(r.amount)}`,date:dateLabel(r.date)})),`Total: ${results.length} results`)}>🖨 Print</button>}
+        </div>
+      </div>
+      {results.length>0&&(
+        <div style={{margin:"0 16px"}}>
+          <div style={S.secTitle}>{results.length} نتائج</div>
+          {results.map((r,i)=>(
+            <div key={i} style={S.txRow}>
+              <div style={{fontSize:16,fontWeight:900,color:r.type==="receive"?"#27ae60":"#e74c3c",width:22}}>{r.type==="receive"?"+":"−"}</div>
+              <div style={{flex:1}}>
+                <div style={{fontSize:13,fontWeight:700}}>{r.section} — PKR {fmt(r.amount)}</div>
+                <div style={{fontSize:12,color:"#555"}}>{r.label}</div>
+                <div style={{fontSize:11,color:"#aaa"}}>{dateLabel(r.date)}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {results.length===0&&query&&<div style={S.empty}>کوئی نتیجہ نہیں ملا</div>}
+    </div>
+  );
+}
+
+function HistoryWorld({ data, upd, setWorld }) {
+  const [filter, setFilter] = useState("all");
+  const [dateFilter, setDateFilter] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
+  const allTx=[
+    ...Object.entries(data.banks).flatMap(([bank,b])=>b.transactions.map(t=>({...t,section:`🏦 ${bank}`,label:t.customerName||t.note||"—",note:t.note||"",customerName:t.customerName||""}))),
+    ...data.ghareluSauda.map(e=>({...e,type:"expense",section:"🛒 گھریلو سودا",label:e.description||"—",note:e.description||""})),
+    ...data.personalExpenses.map(e=>({...e,type:"expense",section:"👤 Personal",label:e.description||"—",note:e.description||""})),
+    ...data.fuel.map(e=>({...e,type:"expense",section:"🏍️ Fuel",label:e.description||"—",note:e.description||""})),
+    ...Object.values(data.gharAfraad).flat().map(e=>({...e,type:"expense",section:"🏠 گھر افراد",label:e.note||"—",note:e.note||""})),
+    ...data.masood.entries.map(e=>({...e,section:"👨 مسعود",label:e.description||"—",note:e.description||""})),
+    ...data.loans.map(l=>({...l,type:"expense",section:"💰 Loan",label:l.name+(l.note?" — "+l.note:""),note:l.note||""})),
+  ].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const filtered=allTx.filter(t=>{
+    if(filter==="receive"&&t.type!=="receive")return false;
+    if(filter==="send"&&t.type!=="send")return false;
+    if(filter==="expense"&&t.type!=="expense")return false;
+    if(dateFilter&&t.date!==dateFilter)return false;
+    return true;
+  });
+  return (
+    <div style={S.app}>
+      <Hdr title="📋 Full History" onBack={()=>setWorld("home")}/>
+      <div style={{padding:"8px 16px",display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
+        {[["all","سب"],["receive","Receive"],["send","Send"],["expense","Expense"]].map(([v,l])=>(
+          <button key={v} style={{...S.filterBtn,...(filter===v?S.filterBtnActive:{})}} onClick={()=>setFilter(v)}>{l}</button>
+        ))}
+        <input style={{...S.inp,flex:1,minWidth:120,margin:0}} type="date" value={dateFilter} onChange={e=>setDateFilter(e.target.value)}/>
+        <button style={S.printBtn} onClick={()=>printSlip("Full History",filtered.map(r=>({label:`${r.section} — ${r.label}`,value:`${r.type==="receive"?"+":"-"}PKR ${fmt(r.amount)}`,date:dateLabel(r.date)})),`Total: ${filtered.length} entries`)}>🖨 Print</button>
+      </div>
+      <div style={{margin:"0 16px 8px"}}>
+        {confirmClear&&<div style={S.warnBox}>⚠️ تمام history مکمل delete ہو جائے گی!</div>}
+        <button style={S.clearBtn} onClick={()=>{if(!confirmClear){setConfirmClear(true);return;}upd(d=>{Object.keys(d.banks).forEach(b=>{d.banks[b].transactions=[];d.banks[b].balance=0;});Object.keys(d.gharAfraad).forEach(f=>{d.gharAfraad[f]=[];});d.ghareluSauda=[];d.personalExpenses=[];d.fuel=[];d.masood.entries=[];d.loans=[];});setConfirmClear(false);}}>{confirmClear?"✅ Confirm — سب Clear کریں":"🗑 پوری History Clear کریں"}</button>
+        {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+      </div>
+      <div style={{margin:"0 16px"}}>
+        <div style={S.secTitle}>{filtered.length} entries</div>
+        {filtered.length===0?<div style={S.empty}>کوئی record نہیں</div>
+          :filtered.map((t,i)=>(
+          <div key={i} style={S.txRow}>
+            <div style={{fontSize:16,fontWeight:900,color:t.type==="receive"?"#27ae60":"#e74c3c",width:22}}>{t.type==="receive"?"+":"−"}</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:700}}>{t.section} — PKR {fmt(t.amount)}</div>
+              <div style={{fontSize:12,color:"#555"}}>{t.label}</div>
+              <div style={{fontSize:11,color:"#aaa"}}>{dateLabel(t.date)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LoginScreen({ setIsLoggedIn, setLoginScreen }) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [error, setError] = useState("");
+  const [tries, setTries] = useState(0);
+  const handleLogin = () => {
+    const auth = getAuth();
+    if (username === auth.username && password === auth.password) {
+      setIsLoggedIn(true); setError("");
+    } else {
+      const t = tries + 1; setTries(t);
+      if (t >= 3) setError("❌ 3 غلط کوششیں! Forgot Password استعمال کریں۔");
+      else setError(`❌ Username یا Password غلط ہے۔ (${t}/3)`);
+    }
+  };
+  return (
+    <div style={{fontFamily:"'Segoe UI',Tahoma,sans-serif",display:"flex",flexDirection:"column",justifyContent:"center",minHeight:"100vh",background:"linear-gradient(135deg,#1a237e,#283593,#1565c0)",padding:"0 24px"}}>
+      <div style={{textAlign:"center",marginBottom:32}}>
+        <div style={{width:70,height:70,borderRadius:20,background:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,fontWeight:900,color:"#fff",border:"2px solid rgba(255,255,255,0.4)",margin:"0 auto 16px"}}>BAR</div>
+        <div style={{fontSize:24,fontWeight:900,color:"#fff"}}>Bilal's All Records</div>
+        <div style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginTop:4}}>مکمل حساب کتاب</div>
+      </div>
+      <div style={{background:"#fff",borderRadius:20,padding:"24px 20px",boxShadow:"0 8px 32px rgba(0,0,0,0.3)",maxWidth:400,margin:"0 auto",width:"100%"}}>
+        <div style={{fontSize:18,fontWeight:800,color:"#1a237e",marginBottom:20,textAlign:"center"}}>🔐 Login</div>
+        <div style={{fontSize:13,color:"#555",marginBottom:6,fontWeight:600}}>Username</div>
+        <input style={S.inp} placeholder="Username" value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username"/>
+        <div style={{fontSize:13,color:"#555",marginBottom:6,fontWeight:600}}>Password</div>
+        <div style={{position:"relative",marginBottom:10}}>
+          <input style={{...S.inp,marginBottom:0,paddingRight:50}} type={showPass?"text":"password"} placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" onKeyDown={e=>{if(e.key==="Enter")handleLogin();}}/>
+          <button style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",cursor:"pointer",fontSize:18}} onClick={()=>setShowPass(!showPass)}>{showPass?"🙈":"👁️"}</button>
+        </div>
+        {error&&<div style={{background:"#fdecea",borderRadius:8,padding:"8px 12px",marginBottom:12,fontSize:13,color:"#c0392b",fontWeight:600}}>{error}</div>}
+        <button style={{width:"100%",padding:"13px",borderRadius:12,border:"none",background:"linear-gradient(135deg,#1a237e,#1565c0)",color:"#fff",fontSize:15,fontWeight:700,cursor:"pointer"}} onClick={handleLogin}>Login →</button>
+        <div style={{textAlign:"center",marginTop:14}}>
+          <button style={{background:"none",border:"none",color:"#1565c0",fontSize:13,fontWeight:700,cursor:"pointer",textDecoration:"underline"}} onClick={()=>setLoginScreen("forgot")}>Forgot Password?</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ForgotScreen({ setLoginScreen }) {
+  const [step, setStep] = useState(1);
+  const [answer, setAnswer] = useState("");
+  const [newPass, setNewPass] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const auth = getAuth();
+  const handleCheckAnswer = () => {
+    if (answer.toLowerCase().trim() === auth.secretAnswer.toLowerCase().trim()) { setStep(2); setError(""); }
+    else setError("❌ جواب غلط ہے!");
+  };
+  const handleReset = () => {
+    if (!newPass) { setError("Password خالی نہیں ہو سکتا!"); return; }
+    if (newPass !== confirmPass) { setError("❌ دونوں Password مختلف ہیں!"); return; }
+    saveAuth({...auth, password: newPass});
+    setSuccess("✅ Password تبدیل ہو گیا!"); setError("");
+    setTimeout(()=>setLoginScreen("login"), 2000);
+  };
+  return (
+    <div style={{fontFamily:"'Segoe UI',Tahoma,sans-serif",display:"flex",flexDirection:"column",justifyContent:"center",minHeight:"100vh",background:"linear-gradient(135deg,#1a237e,#283593,#1565c0)",padding:"0 24px"}}>
+      <div style={{background:"#fff",borderRadius:20,padding:"24px 20px",boxShadow:"0 8px 32px rgba(0,0,0,0.3)",maxWidth:400,margin:"0 auto",width:"100%"}}>
+        <div style={{fontSize:18,fontWeight:800,color:"#1a237e",marginBottom:20,textAlign:"center"}}>🔑 Forgot Password</div>
+        {step===1&&<React.Fragment>
+          <div style={{background:"#e8f0fe",borderRadius:10,padding:"12px 14px",marginBottom:14,fontSize:14,color:"#1a237e",fontWeight:600}}>❓ {auth.secretQuestion}</div>
+          <input style={S.inp} placeholder="جواب لکھیں..." value={answer} onChange={e=>setAnswer(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")handleCheckAnswer();}}/>
+          {error&&<div style={{background:"#fdecea",borderRadius:8,padding:"8px 12px",marginBottom:10,fontSize:13,color:"#c0392b",fontWeight:600}}>{error}</div>}
+          <button style={{width:"100%",padding:"12px",borderRadius:12,border:"none",background:"linear-gradient(135deg,#1a237e,#1565c0)",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer"}} onClick={handleCheckAnswer}>✓ Confirm</button>
+        </React.Fragment>}
+        {step===2&&<React.Fragment>
+          <input style={S.inp} type="password" placeholder="نیا Password" value={newPass} onChange={e=>setNewPass(e.target.value)}/>
+          <input style={S.inp} type="password" placeholder="Confirm Password" value={confirmPass} onChange={e=>setConfirmPass(e.target.value)}/>
+          {error&&<div style={{background:"#fdecea",borderRadius:8,padding:"8px 12px",marginBottom:10,fontSize:13,color:"#c0392b",fontWeight:600}}>{error}</div>}
+          {success&&<div style={{background:"#e8f5e9",borderRadius:8,padding:"8px 12px",marginBottom:10,fontSize:13,color:"#27ae60",fontWeight:600}}>{success}</div>}
+          <button style={{width:"100%",padding:"12px",borderRadius:12,border:"none",background:"linear-gradient(135deg,#1a237e,#1565c0)",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer"}} onClick={handleReset}>✓ Reset Password</button>
+        </React.Fragment>}
+        <div style={{textAlign:"center",marginTop:14}}>
+          <button style={{background:"none",border:"none",color:"#1565c0",fontSize:13,fontWeight:700,cursor:"pointer",textDecoration:"underline"}} onClick={()=>setLoginScreen("login")}>← واپس Login</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SettingsScreen({ setWorld, setIsLoggedIn, data, upd }) {
+  const [form, setForm] = useState({username:"",oldPass:"",newPass:"",confirmPass:"",secretQ:"",secretA:""});
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [newBankName, setNewBankName] = useState("");
+  const [bankSuccess, setBankSuccess] = useState("");
+  const [, forceUpdate] = useState(0);
+  const auth = getAuth();
+
+  const handleSave = () => {
+    if (!form.oldPass) { setError("پرانا Password ضروری ہے!"); return; }
+    if (form.oldPass !== auth.password) { setError("❌ پرانا Password غلط ہے!"); return; }
+    if (form.newPass && form.newPass !== form.confirmPass) { setError("❌ نیا Password match نہیں کرتا!"); return; }
+    saveAuth({...auth, username:form.username||auth.username, password:form.newPass||auth.password, secretQuestion:form.secretQ||auth.secretQuestion, secretAnswer:form.secretA||auth.secretAnswer});
+    setSuccess("✅ Settings محفوظ ہو گئی!"); setError("");
+    setForm({username:"",oldPass:"",newPass:"",confirmPass:"",secretQ:"",secretA:""});
+  };
+
+  const handleProfilePic = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      saveAuth({...getAuth(), profilePic: ev.target.result});
+      setSuccess("✅ Profile picture update ہو گئی!"); forceUpdate(n=>n+1);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleAddBank = () => {
+    if (!newBankName.trim()) return;
+    upd(d => { d.banks[newBankName.trim()] = { balance: 0, transactions: [] }; });
+    setBankSuccess(`✅ "${newBankName.trim()}" add ہو گیا!`);
+    setNewBankName("");
+    setTimeout(() => setBankSuccess(""), 3000);
+  };
+
+  const currentAuth = getAuth();
+
+  return (
+    <div style={S.app}>
+      <Hdr title="⚙️ Settings" onBack={()=>setWorld("home")}/>
+
+      {/* Profile Picture */}
+      <div style={S.formCard}>
+        <div style={S.formTitle}>📸 Profile Picture</div>
+        <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:14}}>
+          {currentAuth.profilePic
+            ? <img src={currentAuth.profilePic} style={{width:60,height:60,borderRadius:14,objectFit:"cover",border:"2px solid #c5cae9"}} alt="profile"/>
+            : <div style={{...S.logo,background:"#e8eaf6",color:"#1a237e",border:"2px solid #c5cae9"}}>BAR</div>}
+          <div>
+            <div style={{fontSize:13,color:"#555",marginBottom:6}}>تصویر upload کریں</div>
+            <label style={{padding:"8px 16px",borderRadius:10,background:"linear-gradient(135deg,#1a237e,#1565c0)",color:"#fff",fontSize:13,fontWeight:700,cursor:"pointer"}}>
+              📷 Choose Photo
+              <input type="file" accept="image/*" style={{display:"none"}} onChange={handleProfilePic}/>
+            </label>
+          </div>
+        </div>
+        {currentAuth.profilePic && (
+          <button style={{...S.clearBtn,fontSize:12,padding:"8px"}} onClick={()=>{saveAuth({...getAuth(),profilePic:null});forceUpdate(n=>n+1);}}>🗑 تصویر ہٹائیں</button>
+        )}
+      </div>
+
+      {/* Add New Bank */}
+      <div style={S.formCard}>
+        <div style={S.formTitle}>🏦 نیا Bank Add کریں</div>
+        <div style={{fontSize:12,color:"#888",marginBottom:6}}>موجودہ Banks: {Object.keys(data.banks).length}</div>
+        <div style={{display:"flex",gap:8}}>
+          <input style={{...S.inp,flex:1,margin:0}} placeholder="Bank کا نام" value={newBankName} onChange={e=>setNewBankName(e.target.value)}/>
+          <button style={{...S.addBtn,flex:"none",padding:"11px 16px"}} onClick={handleAddBank}>+ Add</button>
+        </div>
+        {bankSuccess && <div style={{background:"#e8f5e9",borderRadius:8,padding:"8px 12px",marginTop:8,fontSize:13,color:"#27ae60",fontWeight:600}}>{bankSuccess}</div>}
+      </div>
+
+      {/* Account Settings */}
+      <div style={S.formCard}>
+        <div style={{background:"#e8f0fe",borderRadius:10,padding:"10px 14px",marginBottom:14,fontSize:13}}>
+          <div>👤 Username: <b>{currentAuth.username}</b></div>
+          <div style={{marginTop:4}}>❓ Secret Q: <b>{currentAuth.secretQuestion}</b></div>
+        </div>
+        <div style={S.formTitle}>Account تبدیلی کریں</div>
+        <div style={{fontSize:12,color:"#888",marginBottom:4}}>نیا Username (optional)</div>
+        <input style={S.inp} placeholder="نیا Username" value={form.username} onChange={e=>setForm(f=>({...f,username:e.target.value}))}/>
+        <div style={{fontSize:12,color:"#e74c3c",marginBottom:4,fontWeight:600}}>پرانا Password * (ضروری)</div>
+        <input style={S.inp} type="password" placeholder="پرانا Password *" value={form.oldPass} onChange={e=>setForm(f=>({...f,oldPass:e.target.value}))}/>
+        <div style={{fontSize:12,color:"#888",marginBottom:4}}>نیا Password (optional)</div>
+        <input style={S.inp} type="password" placeholder="نیا Password" value={form.newPass} onChange={e=>setForm(f=>({...f,newPass:e.target.value}))}/>
+        <input style={S.inp} type="password" placeholder="Confirm نیا Password" value={form.confirmPass} onChange={e=>setForm(f=>({...f,confirmPass:e.target.value}))}/>
+        <div style={{fontSize:12,color:"#888",marginBottom:4}}>نیا Secret Question (optional)</div>
+        <input style={S.inp} placeholder="نیا Secret Question" value={form.secretQ} onChange={e=>setForm(f=>({...f,secretQ:e.target.value}))}/>
+        <input style={S.inp} placeholder="نیا Secret Answer" value={form.secretA} onChange={e=>setForm(f=>({...f,secretA:e.target.value}))}/>
+        {error&&<div style={S.warnBox}>{error}</div>}
+        {success&&<div style={{background:"#e8f5e9",borderRadius:10,padding:"10px 14px",marginBottom:8,fontSize:13,color:"#27ae60",fontWeight:600}}>{success}</div>}
+        <button style={{...S.addBtn,width:"100%",padding:"13px"}} onClick={handleSave}>✓ Save Changes</button>
+        <button style={{...S.clearBtn,marginTop:10}} onClick={()=>{setIsLoggedIn(false);setWorld("home");}}>🔒 Logout</button>
+      </div>
+    </div>
+  );
+}
+
+function RecycleBinWorld({ data, upd, setWorld }) {
+  const [confirmClear, setConfirmClear] = useState(false);
+  const bin=[...(data.recycleBin||[])].reverse();
+
+  const handleRestore=(item)=>{
+    upd(d=>{
+      const orig=item.original;
+      if(item.key==="bank"){
+        const bn=item.bankName;
+        if(d.banks[bn]){const{bankName:_,...tx}=orig;d.banks[bn].transactions.push(tx);tx.type==="receive"?d.banks[bn].balance+=tx.amount:d.banks[bn].balance-=tx.amount;}
+      }else if(item.key==="ghareluSauda"){d.ghareluSauda.push(orig);}
+      else if(item.key==="personalExpenses"){d.personalExpenses.push(orig);}
+      else if(item.key==="fuel"){d.fuel.push(orig);}
+      else if(item.key==="gharAfraad"){const f=item.fard;if(f&&d.gharAfraad[f]){const{fard:_,...e}=orig;d.gharAfraad[f].push(e);}}
+      else if(item.key==="masood"){d.masood.entries.push(orig);}
+      else if(item.key==="loan"){d.loans.push(orig);}
+      else if(item.key==="agri"){const fn=item.farmerName;if(fn&&d.agriculture[fn]){const{farmerName:_,...e}=orig;d.agriculture[fn].entries.push(e);}}
+      d.recycleBin=d.recycleBin.filter(x=>x.rbId!==item.rbId);
+    });
+  };
+
+  const handlePermDelete=(rbId)=>upd(d=>{d.recycleBin=d.recycleBin.filter(x=>x.rbId!==rbId);});
+
+  const handleClearAll=()=>{
+    if(!confirmClear){setConfirmClear(true);return;}
+    upd(d=>{d.recycleBin=[];});
+    setConfirmClear(false);
+  };
+
+  return (
+    <div style={S.app}>
+      <Hdr title="🗑 Recycle Bin" onBack={()=>setWorld("home")}/>
+      <div style={{margin:"12px 16px 8px",background:"#fff3e0",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#e65100",border:"1px solid #ffe082"}}>
+        یہاں deleted entries محفوظ ہیں۔ Restore کریں یا permanently delete کریں۔
+      </div>
+      {bin.length>0&&(
+        <div style={{margin:"0 16px 8px"}}>
+          {confirmClear&&<div style={S.warnBox}>⚠️ تمام Recycle Bin مکمل خالی ہو جائے گا!</div>}
+          <button style={S.clearBtn} onClick={handleClearAll}>{confirmClear?"✅ Confirm — سب Delete کریں":`🗑 Recycle Bin خالی کریں (${bin.length} items)`}</button>
+          {confirmClear&&<button style={S.cancelBtn2} onClick={()=>setConfirmClear(false)}>✗ Cancel</button>}
+        </div>
+      )}
+      <div style={{margin:"0 16px"}}>
+        {bin.length===0
+          ?<div style={{...S.empty,paddingTop:60}}>
+            <div style={{fontSize:40,marginBottom:12}}>🗑</div>
+            Recycle Bin خالی ہے
+          </div>
+          :bin.map(item=>(
+          <div key={item.rbId} style={{background:"#fff",borderRadius:12,padding:"12px 14px",marginBottom:8,boxShadow:"0 2px 8px rgba(0,0,0,0.06)"}}>
+            <div style={{display:"flex",alignItems:"flex-start",gap:8}}>
+              <div style={{fontSize:16,fontWeight:900,color:item.type==="receive"?"#27ae60":"#e74c3c",width:22,marginTop:2}}>{item.type==="receive"?"+":"−"}</div>
+              <div style={{flex:1}}>
+                <div style={{fontSize:13,fontWeight:700,color:"#1a237e"}}>{item.section}</div>
+                <div style={{fontSize:14,fontWeight:800}}>PKR {fmt(item.amount)}</div>
+                {item.note&&<div style={{fontSize:12,color:"#555",marginTop:2}}>📝 {item.note}</div>}
+                {item.customerName&&<div style={{fontSize:12,color:"#555"}}>👤 {item.customerName}{item.accountNo?" — "+item.accountNo:""}</div>}
+                <div style={{fontSize:11,color:"#aaa",marginTop:3}}>Entry: {dateLabel(item.date)} • Deleted: {dateLabel(item.deletedAt)}</div>
+              </div>
+            </div>
+            <div style={{display:"flex",gap:8,marginTop:10}}>
+              <button style={{flex:1,padding:"8px",borderRadius:10,border:"none",background:"linear-gradient(135deg,#1b5e20,#2e7d32)",color:"#fff",fontSize:13,fontWeight:700,cursor:"pointer"}}
+                onClick={()=>handleRestore(item)}>↩ Restore</button>
+              <button style={{flex:1,padding:"8px",borderRadius:10,border:"none",background:"linear-gradient(135deg,#b71c1c,#e53935)",color:"#fff",fontSize:13,fontWeight:700,cursor:"pointer"}}
+                onClick={()=>handlePermDelete(item.rbId)}>🗑 Delete</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+</body>
+</html>
